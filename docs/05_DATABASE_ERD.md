@@ -18,6 +18,7 @@ erDiagram
     text type
     text input_preview
     text input_hash
+    text target_url
     text verdict
     int risk_score
     jsonb scores
@@ -55,6 +56,17 @@ erDiagram
   }
 ```
 
+## 1a. Status implementasi (per 2026-11-15)
+
+Migrasi awal (`backend/alembic/versions/0001_initial.py`, T1.1) membuat **4 tabel domain** sesuai
+Must: `scans`, `indicators`, `extracted_urls`, `domain_cache`. Di database PostgreSQL juga ada
+**1 tabel bookkeeping Alembic** (`alembic_version`) — jadi total **5 tabel** bila dihitung semua.
+Migrasi `0002_target_url` (T1.4) menambah kolom `scans.target_url` + `CHECK` pada
+`extracted_urls.verdict`.
+
+> `feedback` **belum** dibuat (Could/C2, di luar MVP ketat). Tambahkan lewat migrasi baru hanya bila
+> fitur feedback diminta. Lihat `02_MVP_SCOPE.md`.
+
 ## 2. DDL
 
 ```sql
@@ -63,6 +75,7 @@ CREATE TABLE scans (
   type           TEXT NOT NULL CHECK (type IN ('url','email','message')),
   input_preview  TEXT NOT NULL,              -- maks 200 karakter, sudah dimasking
   input_hash     TEXT NOT NULL,              -- SHA-256 input asli (deteksi duplikat)
+  target_url     TEXT,                        -- URL utuh (tanpa masking), hanya type=url
   verdict        TEXT NOT NULL CHECK (verdict IN ('safe','suspicious','phishing')),
   risk_score     INT  NOT NULL CHECK (risk_score BETWEEN 0 AND 100),
   scores         JSONB NOT NULL,             -- {rule, ml, intel, llm_adjust}
@@ -94,7 +107,7 @@ CREATE TABLE extracted_urls (
   scan_id    UUID NOT NULL REFERENCES scans(id) ON DELETE CASCADE,
   url        TEXT NOT NULL,
   risk_score INT NOT NULL,
-  verdict    TEXT NOT NULL
+  verdict    TEXT NOT NULL CHECK (verdict IN ('safe','suspicious','phishing'))
 );
 CREATE INDEX ix_extracted_scan ON extracted_urls (scan_id);
 

@@ -3,7 +3,7 @@
 Proyek: **PhishLens** — web app deteksi phishing (URL, email `.eml`, pesan teks) untuk tugas Ethical Hacking.
 Dokumen detail ada di folder `docs/` (lihat `docs/00_INDEX.md`). Jika file ini bertentangan dengan dokumen lain, **file ini menang** untuk aturan kerja; `03_ARCHITECTURE.md` menang untuk teknis.
 
-> Catatan: Claude Code membaca `CLAUDE.md`. Buat `CLAUDE.md` berisi satu baris: `@AGENTS.md`.
+> Catatan: proyek ini **tidak memakai `CLAUDE.md`** — JANGAN membuatnya. Aturan kerja cukup ada di `AGENTS.md` (file ini) dan status di `docs/STATUS.md`.
 
 ## 1. Prinsip utama
 

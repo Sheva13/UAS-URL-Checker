@@ -62,6 +62,15 @@ Semua service (db, api, web) jalan dan **migrasi DB otomatis** (`alembic upgrade
 > Akses database dari host (mis. **DBeaver**): host `localhost`, port **5433**, database/user `phishlens`,
 > password sesuai `.env` (`change_me_local_only`). Port 5433 dipakai agar tidak bentrok dengan
 > PostgreSQL lokal di 5432.
+>
+> > **DBeaver & driver PostgreSQL (catatan):** unduhan driver otomatis bawaan DBeaver bisa gagal
+> > (versi dinamis `RELEASE` tak lagi didukung Maven Central, dan sebagian jaringan diblokir). Solusi
+> > cepat: unduh `postgresql-42.7.13.jar` dari `https://jdbc.postgresql.org/download/` lalu
+> > **Driver Manager → PostgreSQL → Edit → Libraries → Add File** (hapus entri `RELEASE`/postgis/waffle
+> > yang merah). Alternatif tanpa DBeaver — pakai `psql`:
+> > `PGPASSWORD=change_me_local_only psql -h 127.0.0.1 -p 5433 -U phishlens -d phishlens`.
+
+> **Progres pengerjaan:** lihat **[`docs/STATUS.md`](docs/STATUS.md)** (papan progres + pembagian tugas).
 
 ### B) Native (tanpa Docker) — tanpa WSL, cocok bila tak mau Docker
 Prasyarat: **Python 3.12**, **Node.js 22 LTS**, **PostgreSQL 16** (jalan sebagai service).

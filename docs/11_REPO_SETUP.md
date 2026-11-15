@@ -12,7 +12,7 @@
 2. Undang collaborator dosen: Settings → Collaborators → Add people → `rofiq.fauzi@dsn.polines.ac.id`. Jika GitHub tidak menemukan akun lewat email, minta **username GitHub** dosen lewat Google Classroom.
 3. Undang anggota kelompok sesuai kebutuhan.
 4. Pastikan dosen **sudah menerima** undangan sebelum batas pengumpulan.
-5. Salin paket dokumen ini ke `docs/`, `AGENTS.md` ke root, dan buat `CLAUDE.md` berisi `@AGENTS.md`.
+5. Salin paket dokumen ini ke `docs/` dan `AGENTS.md` ke root. **Jangan** membuat `CLAUDE.md` (proyek ini tidak memakainya).
 6. Aktifkan branch protection `main` (opsional): wajib PR + CI hijau.
 
 ## 2. `.gitignore` (inti)
@@ -102,6 +102,10 @@ services:
       POSTGRES_DB: ${POSTGRES_DB}
     volumes:
       - pgdata:/var/lib/postgresql/data
+    # Akses DB dari host (mis. DBeaver): localhost:5433.
+    # Dipetakan ke 5433 agar tidak bentrok dengan PostgreSQL lokal di 5432.
+    ports:
+      - "5433:5432"
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 5s

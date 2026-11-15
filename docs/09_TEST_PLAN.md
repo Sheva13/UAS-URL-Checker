@@ -140,3 +140,35 @@ http://169.254.169.254/latest/meta-data/,blocked
 - Seluruh skenario Must lulus atau kegagalannya dianalisis (FP/FN) di README.
 - `pytest -q` hijau di CI.
 - Tidak ada permintaan jaringan ke host internal pada T-09 (dibuktikan lewat test dengan resolver/mock).
+
+## 6. Test ketahanan (robustness) — prioritas implementasi
+
+Proyek ini **stateless & sinkron** (tanpa antrian/worker), jadi race condition nyaris tak berdampak.
+Bug yang lebih mungkin: **input aneh** dan **jaringan**. Test di bawah menjaga agar input rusak
+**tidak menghasilkan 500**. Pola hemat: **satu test ter-parametri** untuk banyak kasus rusak.
+
+**Prioritas tinggi (wajib):**
+1. **Input rusak tidak 500** — URL kosong, `http://[::1`, URL 5000 char, `.eml` kosong, `.eml` tanpa
+   `From`, teks hanya emoji → hasil benar = 422 atau hasil skor rendah (bukan crash).
+   `test_robustness.py::test_url_rusak_tidak_500`.
+2. **Kegagalan jaringan tidak menggagalkan scan** — WHOIS/TLS di-mock timeout/error → scan tetap
+   selesai, indikator "unknown" tanpa penalti. `test_intel.py`.
+3. **Anti-SSRF** (T-09) termasuk domain yang me-resolve ke IP privat. `test_safe_net.py`.
+4. **LLM gagal** (timeout/JSON rusak/key salah) → `llm.enabled=false`, scan tetap selesai (T-12).
+5. **Konsistensi fitur ML** — fungsi fitur sama untuk training & inferensi (tim ML/B).
+6. **Batas ukuran** (T-10): upload 3 MB → 413, teks > 5000 → 422. `test_api_analyze.py`.
+
+**Prioritas sedang (murah, nilai besar):**
+7. **ReDoS** — teks `"a" * 5000` + string berulang → selesai < 1 detik (`time.perf_counter`).
+   `test_text_rules.py::test_redos_cepat`.
+8. **Dua request bersamaan domain sama** (`ThreadPoolExecutor` 5 thread) → tanpa error duplicate key
+   (cache `ON CONFLICT DO UPDATE`). Lihat `test_db_integration.py`.
+9. **Datetime WHOIS** naive/list/None tetap diproses. `test_intel.py`.
+10. **Idempotensi** — input sama dua kali → skor sama (kecuali LLM).
+
+**Titik race yang dijaga:** `domain_cache` → `INSERT ... ON CONFLICT DO UPDATE`; analyzer jaringan
+memakai `def` biasa (dijalankan FastAPI di threadpool, bukan `async` blocking); rate limit in-memory
+cukup **1 worker** (dicatat sebagai keterbatasan).
+
+**Boleh dilewati:** load/stress test, fuzzing besar, test UI E2E (Playwright), cakupan 100%
+(target ≥ 70% pada `analyzers`, `scoring`, `safe_net` cukup).

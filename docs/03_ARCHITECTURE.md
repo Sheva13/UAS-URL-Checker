@@ -187,7 +187,6 @@ Kamus kata kunci disimpan di `backend/app/data/keywords_id_en.json` agar mudah d
 ```
 phishlens/
 ├─ AGENTS.md
-├─ CLAUDE.md                      # isi: @AGENTS.md
 ├─ README.md
 ├─ docker-compose.yml
 ├─ .env.example

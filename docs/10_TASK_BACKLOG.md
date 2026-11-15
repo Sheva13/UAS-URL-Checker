@@ -4,11 +4,13 @@ Format: `ID · judul · estimasi (S=≤2 jam, M=½–1 hari, L=1–2 hari) · pr
 
 Legenda: **Must / Should / Could** (lihat `02_MVP_SCOPE.md`).
 
+> **Status pengerjaan aktual** (task mana yang sudah selesai) ada di **[`STATUS.md`](STATUS.md)** — perbarui file itu setiap akhir sesi. Dokumen ini = *rencana*; `STATUS.md` = *kemajuan*.
+
 ## Fase 0 — Fondasi
 
 | ID | Task | Est | Pri |
 |---|---|---|---|
-| T0.1 | Buat repo Private, struktur folder, `.gitignore`, `docs/`, `AGENTS.md`, `CLAUDE.md` | S | Must |
+| T0.1 | Buat repo Private, struktur folder, `.gitignore`, `docs/`, `AGENTS.md` | S | Must |
 | T0.2 | Skeleton FastAPI + `/health` + config pydantic-settings | S | Must |
 | T0.3 | Skeleton Next.js + Tailwind + halaman kosong 4 route | S | Must |
 | T0.4 | Docker Compose (web, api, db) + `.env.example` | M | Must |

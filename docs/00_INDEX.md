@@ -7,6 +7,7 @@
 
 | File | Isi | Dibaca agent kapan |
 |---|---|---|
+| `STATUS.md` | **Papan progres** — sampai mana pengerjaan, papan task per fase, pembagian tugas | **Selalu, paling awal** (bersama AGENTS.md) |
 | `AGENTS.md` | Aturan kerja agent, konvensi, definition of done | **Selalu**, pertama kali |
 | `01_PRD.md` | Masalah, tujuan, persona, kebutuhan fungsional/non-fungsional, traceability ke rubrik | Sebelum mengerjakan fitur apa pun |
 | `02_MVP_SCOPE.md` | Batas MVP, in-scope/out-of-scope, urutan prioritas | Saat ragu "perlu dibuat atau tidak" |
@@ -22,7 +23,7 @@
 
 ## Urutan baca untuk agent baru
 
-1. `AGENTS.md` → 2. `02_MVP_SCOPE.md` → 3. `03_ARCHITECTURE.md` → 4. dokumen yang relevan dengan tugas → 5. `10_TASK_BACKLOG.md` (ambil 1 task).
+1. `AGENTS.md` → 2. `STATUS.md` (kondisi terkini) → 3. `02_MVP_SCOPE.md` → 4. `03_ARCHITECTURE.md` → 5. dokumen yang relevan dengan tugas → 6. `10_TASK_BACKLOG.md` (ambil 1 task).
 
 ## Cara memberi tugas ke agent (template prompt)
 

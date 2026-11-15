@@ -64,16 +64,19 @@ Ganti sebelum dikirim: alamat email → `[EMAIL]`, nomor telepon → `[PHONE]`, 
 
 ## 6. Hardening checklist (centang sebelum submit)
 
-- [ ] `.env` tidak ada di git history (`git log -p -- .env` kosong)
-- [ ] `.env.example` tanpa nilai rahasia
-- [ ] Rate limit aktif
-- [ ] Batas ukuran upload bekerja (uji 3 MB → 413)
-- [ ] Test SSRF lulus
-- [ ] Test XSS: pesan `<script>alert(1)</script>` tampil sebagai teks
-- [ ] Test prompt injection lulus
-- [ ] Container API berjalan non-root
-- [ ] Dependency dipindai (`pip-audit`, `npm audit`) — catat sisa temuan di README
-- [ ] Repo Private & dosen diundang
+> Status per 2026-11-15 (porsi backend/Sheva). Item bertanda **(C)** / **(B)** menjadi tanggung jawab
+> frontend / ML.
+
+- [x] `.env` tidak ada di git history (`git log -p -- .env` kosong) — dicek: kosong
+- [x] `.env.example` tanpa nilai rahasia — hanya placeholder (`change_me_local_only`)
+- [x] Rate limit aktif — `core/ratelimit.py` → 429 (`test_robustness.py`)
+- [x] Batas ukuran upload bekerja (uji 3 MB → 413) — `test_api_analyze.py::test_analyze_email_terlalu_besar_413`
+- [x] Test SSRF lulus — `test_safe_net.py` (loopback/private/metadata/CGNAT/DNS rebinding)
+- [ ] Test XSS: pesan `<script>alert(1)</script>` tampil sebagai teks — **(C)** di UI React (escape default; backend tidak mengembalikan HTML)
+- [ ] Test prompt injection lulus — **(B)** T-08, menunggu LLM (Fase 6)
+- [x] Container API berjalan non-root — `backend/Dockerfile` (`USER appuser`)
+- [ ] Dependency dipindai (`pip-audit`/`npm audit`) — catat sisa temuan di README (belum dijalankan)
+- [ ] Repo Private & dosen diundang — **masih PUBLIK**, wajib di-Private-kan (`11_REPO_SETUP.md §1`)
 
 ## 7. Keterbatasan yang harus dicantumkan di README
 

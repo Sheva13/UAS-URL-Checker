@@ -28,6 +28,7 @@ Base URL: `http://localhost:8000/api/v1`. Format: JSON (kecuali upload `.eml` = 
   "type": "url",
   "created_at": "2026-11-15T09:00:00Z",
   "input_preview": "http://bca-verifikasi.example/login",
+  "target_url": "http://bca-verifikasi.example/login",
   "verdict": "phishing",
   "risk_score": 87,
   "scores": { "rule": 78, "ml": 92, "intel": 60, "llm_adjust": 3 },
@@ -67,6 +68,7 @@ Catatan:
 - `verdict` ∈ `safe | suspicious | phishing`.
 - `severity` ∈ `info | low | medium | high | critical`.
 - `type` ∈ `url | email | message`.
+- `target_url` (opsional) hanya terisi untuk `type=url`: URL utuh tanpa masking (objek analisis). Untuk email/pesan bernilai `null`.
 - `recommendations` (default, dihasilkan rule) **selalu ada**; `llm.recommendations` hanya jika LLM aktif.
 - `llm` selalu ada; saat nonaktif: `{"enabled": false, "provider": "none", ...null}`.
 - Untuk `type=email`, tambahan `email` (lihat bawah). Untuk `type=message`, `extracted_urls` boleh kosong.
@@ -97,7 +99,7 @@ Catatan:
 { "error": { "code": "validation_error", "message": "URL tidak valid.", "details": [] } }
 ```
 
-Kode: `validation_error` (422), `file_too_large` (413), `unsupported_media_type` (415), `not_found` (404), `service_unavailable` (503), `internal_error` (500).
+Kode: `validation_error` (422), `file_too_large` (413), `unsupported_media_type` (415), `not_found` (404), `rate_limited` (429), `service_unavailable` (503), `internal_error` (500).
 
 ## 3. Detail endpoint
 
@@ -161,7 +163,7 @@ Mengembalikan `ScanResult` sebagai unduhan (`Content-Disposition: attachment; fi
 ```json
 { "status": "ok", "components": { "db": "ok", "ml": "ok", "llm": "disabled", "blocklist": "ok" } }
 ```
-`status` = `degraded` bila ada komponen non-kritis gagal; 503 bila DB gagal.
+`status` = `degraded` bila komponen non-kritis bermasalah (DB tak terjangkau → `db: "unknown"`, atau model ML belum tersedia → `ml: "unavailable"`). Endpoint tetap mengembalikan **200** (dipakai sebagai readiness, bukan liveness keras) agar aplikasi tetap bisa dipantau saat model ML belum siap.
 
 ## 4. Aturan kontrak
 
