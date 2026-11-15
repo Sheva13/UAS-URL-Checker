@@ -87,6 +87,12 @@ def _is_ip(host: str) -> bool:
         return False
 
 
+def is_shortener_url(url: str) -> bool:
+    """True bila host URL adalah layanan pemendek yang dikenal."""
+    host = (_split(url).hostname or "").lower()
+    return host in _SHORTENERS
+
+
 def extract_url_features(url: str) -> dict:
     """Hitung kamus fitur lexical dari `url`. Selalu mengembalikan semua key."""
     parts = _split(url)

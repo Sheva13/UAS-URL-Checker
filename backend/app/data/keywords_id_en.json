@@ -1,6 +1,6 @@
 {
   "url_keywords": ["login", "verify", "secure", "update", "akun", "verifikasi", "signin", "account", "password", "wallet", "konfirmasi"],
-  "msg_urgency": ["segera", "24 jam", "akan diblokir", "urgent", "immediately", "hari ini", "terakhir", "secepatnya", "blocked", "sebelum"],
+  "msg_urgency": ["segera", "24 jam", "akan diblokir", "urgent", "immediately", "hari ini", "terakhir", "secepatnya", "sekarang", "blocked", "sebelum"],
   "msg_otp_request": ["otp", "pin", "cvv", "password", "kode rahasia", "kata sandi", "verification code", "kode verifikasi", "kode otp"],
   "msg_prize": ["selamat anda menang", "selamat kamu menang", "hadiah", "undian", "menang", "prize", "winner", "lottery", "gratis"],
   "msg_parcel": ["paket tertahan", "resi", "biaya pengiriman", "paket anda", "kurir", "delivery", "parcel", "pengiriman", "paket"],
