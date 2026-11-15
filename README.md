@@ -59,6 +59,10 @@ docker compose up --build
 ```
 Semua service (db, api, web) jalan dan **migrasi DB otomatis** (`alembic upgrade head`).
 
+> Akses database dari host (mis. **DBeaver**): host `localhost`, port **5433**, database/user `phishlens`,
+> password sesuai `.env` (`change_me_local_only`). Port 5433 dipakai agar tidak bentrok dengan
+> PostgreSQL lokal di 5432.
+
 ### B) Native (tanpa Docker) — tanpa WSL, cocok bila tak mau Docker
 Prasyarat: **Python 3.12**, **Node.js 22 LTS**, **PostgreSQL 16** (jalan sebagai service).
 Lalu **ubah `.env`**: `DATABASE_URL` host `db` → `localhost` (lihat komentar `[NATIVE]` di `.env.example`).

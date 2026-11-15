@@ -7,6 +7,10 @@ services:
       POSTGRES_DB: ${POSTGRES_DB}
     volumes:
       - pgdata:/var/lib/postgresql/data
+    # Akses DB dari host (mis. DBeaver): localhost:5433.
+    # Dipetakan ke 5433 karena 5432 di host biasanya dipakai PostgreSQL lokal.
+    ports:
+      - "5433:5432"
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 5s
