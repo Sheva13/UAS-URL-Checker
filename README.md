@@ -41,14 +41,53 @@ Aplikasi web untuk mendeteksi phishing pada **URL**, **email (`.eml`)**, dan **p
 **Model ML:** RandomForest (URL), TF-IDF+LogReg (teks). Metrik: <aktual> — *isi nanti*.
 
 ## 6. Instalasi & Menjalankan
+
 ```bash
 git clone <repo-private>
 cd phishlens
-cp .env.example .env      # isi sesuai kebutuhan; LLM_PROVIDER=none juga berfungsi
-docker compose up --build
-# Web: http://localhost:3000   API docs: http://localhost:8000/docs
+cp .env.example .env      # Windows CMD: copy .env.example .env
 ```
+
+Proyek bisa dijalankan **dua cara**. Nilai default di `.env.example` sudah siap untuk **Docker**.
+
+### A) Dengan Docker (disarankan, lintas OS) — paling gampang
+Prasyarat: **Docker + Docker Compose**. Di **Windows/macOS**: install **Docker Desktop**
+(di Windows aktifkan **WSL2**). Di **Linux**: Docker Engine + plugin compose.
+```bash
+docker compose up --build
+# Web: http://localhost:3000    API docs: http://localhost:8000/docs
+```
+Semua service (db, api, web) jalan dan **migrasi DB otomatis** (`alembic upgrade head`).
+
+### B) Native (tanpa Docker) — tanpa WSL, cocok bila tak mau Docker
+Prasyarat: **Python 3.12**, **Node.js 22 LTS**, **PostgreSQL 16** (jalan sebagai service).
+Lalu **ubah `.env`**: `DATABASE_URL` host `db` → `localhost` (lihat komentar `[NATIVE]` di `.env.example`).
+
+Backend:
+```bash
+cd backend
+python -m venv .venv
+# Windows PowerShell: .venv\Scripts\Activate.ps1   | CMD: .venv\Scripts\activate
+# Linux/macOS:        source .venv/bin/activate
+pip install -e ".[dev]"
+alembic upgrade head
+uvicorn app.main:app --reload        # http://localhost:8000/docs
+```
+Frontend (terminal lain):
+```bash
+cd frontend
+npm ci
+npm run dev                          # http://localhost:3000
+```
+
+> **Catatan Windows (native):** jika PowerShell menolak aktivasi venv, jalankan
+> `Set-ExecutionPolicy -Scope Process RemoteSigned` satu kali. Jika `uvicorn` tak dikenali,
+> pakai `python -m uvicorn app.main:app --reload`.
+
 Melatih ulang model (opsional): `cd backend && python -m ml.train`
+
+> **Dev native → deploy Docker itu normal:** kode tidak berubah; cukup sesuaikan `.env`
+> per lingkungan. Untuk deploy, kembali ke cara A (`docker compose up --build`).
 
 ## 7. Screenshot
 <gambar asli + keterangan> — *isi nanti*

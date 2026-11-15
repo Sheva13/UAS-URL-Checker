@@ -1,0 +1,31 @@
+# Normalisasi line endings antar OS (Windows CRLF vs Linux LF).
+# Default: biarkan Git menyesuaikan per-OS saat checkout.
+* text=auto
+
+# File yang dieksekusi/di-parse di container (Linux) WAJIB LF agar tidak rusak
+# bila dikembangkan di Windows.
+*.sh                text eol=lf
+Dockerfile          text eol=lf
+*.dockerignore      text eol=lf
+docker-compose*.yml text eol=lf
+*.yml               text eol=lf
+*.yaml              text eol=lf
+*.mako              text eol=lf
+
+# Source code (LF)
+*.py                text eol=lf
+*.toml              text eol=lf
+*.ini               text eol=lf
+*.ts                text eol=lf
+*.tsx               text eol=lf
+*.js                text eol=lf
+*.json              text eol=lf
+*.css               text eol=lf
+*.md                text eol=lf
+
+# File biner — jangan diubah line endings-nya
+*.pkl               binary
+*.png               binary
+*.jpg               binary
+*.jpeg              binary
+*.ico               binary

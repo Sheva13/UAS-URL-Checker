@@ -51,11 +51,16 @@ backend/ml/datasets/*
 
 ## 3. `.env.example`
 
+Mendukung **dua mode** (Docker & Native). Nilai default = **Docker**. Untuk **native**, ganti
+`DATABASE_URL` host `db` → `localhost` dan `OLLAMA_BASE_URL` `host.docker.internal` → `localhost`
+(ditandai `[NATIVE]`). Salin: `cp .env.example .env`.
+
 ```dotenv
 # --- Database ---
 POSTGRES_USER=phishlens
 POSTGRES_PASSWORD=change_me_local_only
 POSTGRES_DB=phishlens
+# [DOCKER] host = db  |  [NATIVE] ganti "db" -> "localhost"
 DATABASE_URL=postgresql+psycopg://phishlens:change_me_local_only@db:5432/phishlens
 
 # --- API ---
@@ -65,8 +70,8 @@ MAX_EML_BYTES=2097152
 RATE_LIMIT_PER_MINUTE=30
 
 # --- Analisis ---
-ENABLE_ACTIVE_CHECKS=true        # WHOIS + TLS (lewat safe_net)
-ENABLE_REDIRECT_EXPAND=false     # Could (C4)
+ENABLE_ACTIVE_CHECKS=true
+ENABLE_REDIRECT_EXPAND=false
 ACTIVE_CHECK_TIMEOUT_SECONDS=4
 
 # --- LLM (opsional) ---
@@ -74,12 +79,16 @@ ACTIVE_CHECK_TIMEOUT_SECONDS=4
 LLM_PROVIDER=none
 LLM_MODEL=
 LLM_API_KEY=
+# [DOCKER] host.docker.internal  |  [NATIVE] ganti -> http://localhost:11434
 OLLAMA_BASE_URL=http://host.docker.internal:11434
 LLM_TIMEOUT_SECONDS=15
 
 # --- Frontend ---
 NEXT_PUBLIC_API_BASE_URL=http://localhost:8000/api/v1
 ```
+
+> Mode native (tanpa Docker/WSL): jalankan `uvicorn` + `npm run dev` lokal dengan PostgreSQL 16
+> lokal. Langkah lengkap ada di `README.md §6`. Kode tidak berubah — hanya `.env` per lingkungan.
 
 ## 4. `docker-compose.yml`
 
