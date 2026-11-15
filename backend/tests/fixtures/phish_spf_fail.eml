@@ -1,0 +1,25 @@
+Return-Path: <bounce@mailer-xyz.example>
+Received: from unknown (HELO mail.attacker.example) (203.0.113.7) by mx.korban.example with SMTP; Sun, 15 Nov 2026 02:11:00 +0000
+Authentication-Results: mx.korban.example; spf=fail smtp.mailfrom=mailer-xyz.example; dkim=none; dmarc=fail header.from=bca-verifikasi.example
+From: "Layanan BCA" <noreply@bca-verifikasi.example>
+Reply-To: <cs.bca.help@freemail.example>
+To: korban@korban.example
+Subject: Akun Anda akan diblokir dalam 24 jam
+Date: Sun, 15 Nov 2026 02:10:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="BOUNDARY"
+
+--BOUNDARY
+Content-Type: text/html; charset="utf-8"
+
+<html><body>
+<p>Yth. Nasabah, akun Anda akan diblokir. Segera verifikasi di
+<a href="http://bca-verifikasi.example/login">https://www.bca.co.id/verifikasi</a>
+dan masukkan kode OTP Anda.</p>
+</body></html>
+--BOUNDARY
+Content-Type: text/html; name="form_verifikasi.html"
+Content-Disposition: attachment; filename="form_verifikasi.html"
+
+<html><body>placeholder sintetis</body></html>
+--BOUNDARY--
