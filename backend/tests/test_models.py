@@ -27,6 +27,7 @@ def test_scans_columns() -> None:
         "type",
         "input_preview",
         "input_hash",
+        "target_url",
         "verdict",
         "risk_score",
         "scores",

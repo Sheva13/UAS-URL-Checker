@@ -40,6 +40,8 @@ class Scan(Base):
     type: Mapped[str] = mapped_column(Text, nullable=False)
     input_preview: Mapped[str] = mapped_column(Text, nullable=False)
     input_hash: Mapped[str] = mapped_column(Text, nullable=False)  # SHA-256 input asli
+    # URL utuh (tanpa masking) khusus type=url, karena URL adalah objek analisis.
+    target_url: Mapped[str | None] = mapped_column(Text, nullable=True)
     verdict: Mapped[str] = mapped_column(Text, nullable=False)
     risk_score: Mapped[int] = mapped_column(Integer, nullable=False)
     scores: Mapped[dict] = mapped_column(JSONB, nullable=False)  # {rule, ml, intel, llm_adjust}
@@ -116,7 +118,10 @@ class ExtractedUrl(Base):
 
     scan: Mapped["Scan"] = relationship(back_populates="extracted_urls")
 
-    __table_args__ = (Index("ix_extracted_scan", "scan_id"),)
+    __table_args__ = (
+        CheckConstraint("verdict IN ('safe','suspicious','phishing')", name="ck_extracted_verdict"),
+        Index("ix_extracted_scan", "scan_id"),
+    )
 
 
 class DomainCache(Base):
