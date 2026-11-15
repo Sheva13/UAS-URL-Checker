@@ -2,6 +2,12 @@
 
 ## 1. Langkah awal repo (GitHub Private)
 
+> ⚠️ **Status aktual repo (dicek 2026-11-15):** Repo `Sheva13/UAS-URL-Checker` saat ini **PUBLIK** (`private: false`).
+> Ini **belum memenuhi syarat tugas** yang mewajibkan repo **Private**. Jangan mengasumsikan repo sudah Private —
+> **selalu periksa ulang** visibilitasnya (GitHub API `private` field / Settings repo).
+> **Tindakan yang harus dilakukan:** ubah ke Private (Settings → Danger Zone → Change repository visibility → Change to private),
+> lalu undang dosen. Lihat langkah di bawah.
+
 1. Buat repo **Private** (mis. `phishlens`). Jangan pernah mengubah ke Public.
 2. Undang collaborator dosen: Settings → Collaborators → Add people → `rofiq.fauzi@dsn.polines.ac.id`. Jika GitHub tidak menemukan akun lewat email, minta **username GitHub** dosen lewat Google Classroom.
 3. Undang anggota kelompok sesuai kebutuhan.

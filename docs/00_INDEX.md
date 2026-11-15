@@ -43,7 +43,7 @@ Jangan mengerjakan hal di luar task tersebut.
 | Detektor | Rule engine + ML klasik (scikit-learn) + threat intel; **LLM hanya penjelas/penyesuai terbatas** |
 | LLM | Cloud API provider lewat lapisan abstraksi (`LLM_PROVIDER`), Ollama sebagai opsi lokal, `none` = nonaktif |
 | Deploy | Docker Compose (web, api, db) |
-| Repo | GitHub **Private**, undang `rofiq.fauzi@dsn.polines.ac.id` |
+| Repo | GitHub **Private**, undang `rofiq.fauzi@dsn.polines.ac.id` (⚠️ status aktual `Sheva13/UAS-URL-Checker`: **PUBLIK** — harus diubah ke Private, lihat `11_REPO_SETUP.md §1`) |
 
 ## Hal yang belum diketahui (isi sendiri)
 
