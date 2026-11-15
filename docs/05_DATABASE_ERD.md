@@ -105,7 +105,7 @@ CREATE TABLE domain_cache (
   fetched_at      TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
--- Could (C2)
+-- Could (C2) — TIDAK dibuat pada MVP (defer sesuai scope ketat; lihat 02_MVP_SCOPE.md C2)
 CREATE TABLE feedback (
   id         BIGSERIAL PRIMARY KEY,
   scan_id    UUID NOT NULL REFERENCES scans(id) ON DELETE CASCADE,

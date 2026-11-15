@@ -21,9 +21,12 @@ services:
         condition: service_healthy
     ports:
       - "8000:8000"
-    # Migrasi Alembic (`alembic upgrade head`) ditambahkan pada T1.1, karena
-    # pada T0.4 belum ada skema/migrasi database.
-    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    command:
+      [
+        "sh",
+        "-c",
+        "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000",
+      ]
     extra_hosts:
       - "host.docker.internal:host-gateway"
 

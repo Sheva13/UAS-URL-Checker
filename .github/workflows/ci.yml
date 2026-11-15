@@ -18,6 +18,20 @@ concurrency:
 jobs:
   backend:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: test
+          POSTGRES_PASSWORD: test
+          POSTGRES_DB: test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U test" --health-interval 5s
+          --health-timeout 3s --health-retries 10
+    env:
+      DATABASE_URL: postgresql+psycopg://test:test@localhost:5432/test
+      LLM_PROVIDER: none
     defaults:
       run:
         working-directory: backend
@@ -40,9 +54,12 @@ jobs:
       - name: Format check (ruff)
         run: ruff format --check .
 
-      # Catatan (T1.1): tambahkan layanan PostgreSQL + `alembic upgrade head`
-      # setelah model & migrasi database dibuat. Saat ini test bersifat hermetic
-      # (tidak butuh DB), jadi langkah tersebut belum diaktifkan.
+      - name: Migrasi database (alembic)
+        run: alembic upgrade head
+
+      - name: Cek drift model vs migrasi
+        run: alembic check
+
       - name: Test (pytest)
         run: pytest -q --maxfail=1
 
