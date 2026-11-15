@@ -1,0 +1,5 @@
+# Blocklist phishing lokal (satu domain per baris). Contoh sintetis.
+# Baris kosong & komentar (#) diabaikan. Perbarui lewat scripts/download_blocklist.py.
+contoh-phishing.example
+bca-verifikasi.example
+hadiah-klaim.example
