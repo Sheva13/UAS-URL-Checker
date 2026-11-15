@@ -1,0 +1,22 @@
+{
+  "bca": ["bca.co.id"],
+  "mandiri": ["bankmandiri.co.id"],
+  "bri": ["bri.co.id"],
+  "bni": ["bni.co.id"],
+  "paypal": ["paypal.com"],
+  "google": ["google.com"],
+  "facebook": ["facebook.com"],
+  "apple": ["apple.com"],
+  "microsoft": ["microsoft.com"],
+  "amazon": ["amazon.com"],
+  "netflix": ["netflix.com"],
+  "instagram": ["instagram.com"],
+  "whatsapp": ["whatsapp.com"],
+  "tiktok": ["tiktok.com"],
+  "tokopedia": ["tokopedia.com"],
+  "shopee": ["shopee.co.id"],
+  "gojek": ["gojek.com"],
+  "grab": ["grab.com"],
+  "dana": ["dana.id"],
+  "ovo": ["ovo.id"]
+}

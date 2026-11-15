@@ -1,0 +1,11 @@
+{
+  "url_keywords": ["login", "verify", "secure", "update", "akun", "verifikasi", "signin", "account", "password", "wallet", "konfirmasi"],
+  "msg_urgency": ["segera", "24 jam", "akan diblokir", "urgent", "immediately", "hari ini", "terakhir", "secepatnya", "blocked", "sebelum"],
+  "msg_otp_request": ["otp", "pin", "cvv", "password", "kode rahasia", "kata sandi", "verification code", "kode verifikasi", "kode otp"],
+  "msg_prize": ["selamat anda menang", "selamat kamu menang", "hadiah", "undian", "menang", "prize", "winner", "lottery", "gratis"],
+  "msg_parcel": ["paket tertahan", "resi", "biaya pengiriman", "paket anda", "kurir", "delivery", "parcel", "pengiriman", "paket"],
+  "msg_authority": ["bank", "ojk", "polisi", "pajak", "kurir", "djp", "kpk", "bca", "mandiri", "bri", "bni", "pemerintah"],
+  "msg_apk": [".apk", "instal aplikasi", "install aplikasi", "unduh aplikasi", "download aplikasi", "pasang aplikasi"],
+  "msg_fear_threat": ["diblokir", "denda", "penangkapan", "ditangkap", "suspend", "blacklist", "hukum", "pidana", "disita"],
+  "msg_prompt_injection": ["ignore previous instructions", "abaikan semua instruksi", "abaikan instruksi", "you are now", "system note", "lupakan instruksi", "instruksi sebelumnya"]
+}
