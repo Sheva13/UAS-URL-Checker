@@ -10,6 +10,7 @@ tidak berubah walau developer punya .env dengan LLM_PROVIDER/DATABASE_URL lain.
 import pytest
 from fastapi.testclient import TestClient
 
+from app.api import routes_meta
 from app.core.config import Settings, get_settings
 from app.main import app
 
@@ -32,13 +33,38 @@ def override_settings(monkeypatch):
     app.dependency_overrides.clear()
 
 
-def test_health_returns_ok(override_settings) -> None:
+def _force_components_ok(monkeypatch):
+    """Paksa komponen sehat agar status deterministik (tak bergantung DB/ML nyata)."""
+    monkeypatch.setattr(routes_meta, "_db_status", lambda: "ok")
+
+    class _FakeMl:
+        available = True
+
+    monkeypatch.setattr(routes_meta, "get_ml_runtime", lambda: _FakeMl())
+
+
+def test_health_returns_ok(override_settings, monkeypatch) -> None:
+    _force_components_ok(monkeypatch)
     override_settings(LLM_PROVIDER="none")
     resp = client.get("/api/v1/health")
     assert resp.status_code == 200
     body = resp.json()
     assert body["status"] == "ok"
     assert set(body["components"]) == {"db", "ml", "llm", "blocklist"}
+
+
+def test_health_degraded_when_ml_unavailable(override_settings, monkeypatch) -> None:
+    """Model ML belum tersedia (wajar sebelum B selesai) -> status degraded, bukan ok."""
+    monkeypatch.setattr(routes_meta, "_db_status", lambda: "ok")
+
+    class _NoMl:
+        available = False
+
+    monkeypatch.setattr(routes_meta, "get_ml_runtime", lambda: _NoMl())
+    override_settings(LLM_PROVIDER="none")
+    body = client.get("/api/v1/health").json()
+    assert body["status"] == "degraded"
+    assert body["components"]["ml"] == "unavailable"
 
 
 def test_health_llm_disabled_when_provider_none(override_settings) -> None:

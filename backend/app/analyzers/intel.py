@@ -38,6 +38,7 @@ def _default_whois(domain: str):
     """Ambil creation_date via python-whois bila tersedia. Return datetime|None.
 
     Dibungkus try/except supaya error library pihak ketiga tidak menjatuhkan app.
+    Pemanggilan diberi batas waktu di `analyze_intel` (lihat `_run_with_timeout`).
     """
     try:
         import whois  # import lokal: dependensi opsional
@@ -48,6 +49,25 @@ def _default_whois(domain: str):
         return getattr(record, "creation_date", None)
     except Exception:
         return None
+
+
+def _run_with_timeout(fn, timeout: float, *args):
+    """Jalankan `fn` di thread terpisah dengan batas waktu; error/timeout -> None.
+
+    WHOIS (port 43) bukan HTTP sehingga tidak lewat `safe_net`, tetapi tetap
+    dianggap pencarian informasi publik berintensitas rendah (08_SECURITY §5)
+    dan DIBATASI waktunya agar tidak menggantung request.
+    """
+    from concurrent.futures import ThreadPoolExecutor
+
+    executor = ThreadPoolExecutor(max_workers=1)
+    future = executor.submit(fn, *args)
+    try:
+        return future.result(timeout=timeout)
+    except Exception:
+        return None
+    finally:
+        executor.shutdown(wait=False)
 
 
 def _cache_get(db: Engine | None, domain: str):
@@ -127,6 +147,7 @@ def analyze_intel(
     enable_active_checks: bool = True,
     whois_fn=None,
     tls_fn=None,
+    whois_timeout: float = 4.0,
 ) -> AnalyzerResult:
     """Analisis intel untuk satu URL. Mengembalikan indikator intel.
 
@@ -163,7 +184,11 @@ def analyze_intel(
     else:
         whois_lookup = whois_fn or _default_whois
         try:
-            created = whois_lookup(domain)
+            created = (
+                whois_lookup(domain)
+                if whois_fn is not None
+                else _run_with_timeout(whois_lookup, whois_timeout, domain)
+            )
             created_dt = _to_aware_utc(created)
             if created_dt is not None:
                 age_days = (datetime.now(UTC) - created_dt).days
