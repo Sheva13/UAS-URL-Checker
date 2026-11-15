@@ -1,0 +1,13 @@
+# Artefak lokal & build yang tidak perlu dikirim sebagai build context
+node_modules/
+.next/
+out/
+npm-debug.log*
+
+# Rahasia
+.env
+.env.*
+
+# VCS
+.git
+.gitignore

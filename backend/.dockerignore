@@ -1,0 +1,14 @@
+# Artefak lokal yang tidak perlu masuk image
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.coverage
+
+# Test tidak diperlukan di image produksi
+tests/
+
+# Rahasia tidak boleh ikut ke image (env disuntik via compose env_file)
+.env
+.env.*
