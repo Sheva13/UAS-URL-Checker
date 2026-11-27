@@ -15,6 +15,8 @@ Navigasi atas: **Analisis · Riwayat · Metodologi**. Footer: peringatan etika s
 
 ## 2. Wireframe
 
+Mockup visual (placeholder, bukan hasil akhir): [`mockups/phishlens_analyzer_wireframe.svg`](mockups/phishlens_analyzer_wireframe.svg) · [PNG](mockups/phishlens_analyzer_wireframe.png). Gambar ini hanya alat bantu diskusi layout; teks wireframe di bawah tetap menjadi acuan.
+
 ### 2.1 `/` Analyzer
 
 ```

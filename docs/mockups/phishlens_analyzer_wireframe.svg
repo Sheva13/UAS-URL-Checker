@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="940" viewBox="0 0 1280 940" role="img" aria-labelledby="title desc">
+  <title id="title">PhishLens — wireframe placeholder halaman Analyzer</title>
+  <desc id="desc">Wireframe low-fidelity halaman Analyzer PhishLens: header, tab URL/email/pesan, input, hasil analisis, info model, catatan etika, dan riwayat terbaru.</desc>
+
+  <style>
+    .frame { fill: none; stroke: #111111; stroke-width: 2; }
+    .box { fill: #f5f5f5; stroke: #111111; stroke-width: 2; }
+    .dash { fill: none; stroke: #777777; stroke-width: 1.5; stroke-dasharray: 6 5; }
+    .hair { stroke: #cccccc; stroke-width: 1; }
+    .text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #111111; }
+    .muted { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #666666; }
+    .h1 { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 29px; font-weight: 700; fill: #111111; }
+    .h2 { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; font-weight: 700; letter-spacing: 1.6px; fill: #111111; }
+    .nav { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; fill: #333333; }
+    .body { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; fill: #111111; }
+    .small { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; fill: #555555; }
+    .tiny { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; fill: #777777; }
+    .inverse { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #ffffff; }
+  </style>
+
+  <rect width="1280" height="940" fill="#ffffff"/>
+
+  <!-- Header -->
+  <line x1="0" y1="72" x2="1280" y2="72" stroke="#111111" stroke-width="2"/>
+  <circle cx="58" cy="34" r="12" class="frame"/>
+  <line x1="67" y1="43" x2="77" y2="53" stroke="#111111" stroke-width="3"/>
+  <text x="90" y="42" class="text" font-size="21" font-weight="700">PhishLens</text>
+  <text x="232" y="41" class="tiny">placeholder v0</text>
+  <text x="920" y="42" class="nav" font-weight="700" text-decoration="underline">Analisis</text>
+  <text x="1020" y="42" class="nav">Riwayat</text>
+  <text x="1110" y="42" class="nav">Metodologi</text>
+
+  <!-- Judul -->
+  <text x="48" y="130" class="h1">Periksa apakah tautan, email, atau pesan ini phishing</text>
+  <text x="48" y="160" class="small">Analisis pasif, tanpa membuka tautan. Hasil berupa skor 0–100 dan indikator yang bisa dijelaskan.</text>
+
+  <!-- Tab -->
+  <rect x="48" y="190" width="96" height="40" fill="#111111" stroke="#111111" stroke-width="2"/>
+  <text x="96" y="215" class="inverse" font-size="14" text-anchor="middle">URL</text>
+  <rect x="152" y="190" width="150" height="40" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="227" y="215" class="body" text-anchor="middle">Email (.eml)</text>
+  <rect x="310" y="190" width="140" height="40" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="380" y="215" class="body" text-anchor="middle">Pesan teks</text>
+
+  <!-- Input -->
+  <rect x="48" y="248" width="584" height="56" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="68" y="282" class="muted" font-size="16">https://contoh.com/login</text>
+  <rect x="648" y="248" width="160" height="56" fill="#111111" stroke="#111111" stroke-width="2"/>
+  <text x="728" y="282" class="inverse" font-size="15" text-anchor="middle">Analisis</text>
+  <text x="48" y="332" class="small">[x] Gunakan penjelasan AI (jika tersedia)</text>
+  <text x="808" y="332" class="tiny" text-anchor="end">maks. 2 MB untuk .eml</text>
+
+  <!-- Kartu hasil -->
+  <rect x="48" y="364" width="760" height="292" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="68" y="394" class="h2">HASIL TERBARU</text>
+  <text x="788" y="394" class="tiny" text-anchor="end">Lihat detail →</text>
+  <line x1="48" y1="408" x2="808" y2="408" class="hair"/>
+
+  <rect x="68" y="426" width="112" height="30" fill="#111111" stroke="#111111" stroke-width="2"/>
+  <text x="124" y="446" class="inverse" font-size="13" font-weight="700" text-anchor="middle">PHISHING</text>
+  <text x="196" y="448" class="text" font-size="20" font-weight="700">Skor 87/100</text>
+
+  <rect x="68" y="470" width="694" height="14" fill="#eeeeee" stroke="#111111" stroke-width="1"/>
+  <rect x="68" y="470" width="604" height="14" fill="#111111"/>
+  <text x="68" y="500" class="tiny">0</text>
+  <text x="762" y="500" class="tiny" text-anchor="end">100</text>
+
+  <text x="68" y="524" class="h2">3 INDIKATOR UTAMA</text>
+
+  <text x="68" y="554" class="body">▲  Domain meniru brand</text>
+  <rect x="724" y="540" width="64" height="20" fill="#eeeeee" stroke="#111111" stroke-width="1"/>
+  <text x="756" y="554" class="tiny" text-anchor="middle">high</text>
+
+  <text x="68" y="584" class="body">▲  Domain berumur 5 hari</text>
+  <rect x="724" y="570" width="64" height="20" fill="#eeeeee" stroke="#111111" stroke-width="1"/>
+  <text x="756" y="584" class="tiny" text-anchor="middle">high</text>
+
+  <text x="68" y="614" class="body">▲  Tanpa HTTPS</text>
+  <rect x="724" y="600" width="64" height="20" fill="#eeeeee" stroke="#111111" stroke-width="1"/>
+  <text x="756" y="614" class="tiny" text-anchor="middle">low</text>
+
+  <rect x="646" y="624" width="130" height="28" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="711" y="643" class="small" text-anchor="middle">Lihat detail</text>
+
+  <!-- Sidebar: info model -->
+  <rect x="840" y="190" width="392" height="300" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="860" y="220" class="h2">INFO MODEL</text>
+  <line x1="840" y1="234" x2="1232" y2="234" class="hair"/>
+
+  <text x="860" y="262" class="small">Model URL</text>
+  <text x="1212" y="262" class="tiny" text-anchor="end">belum tersedia</text>
+  <text x="860" y="292" class="small">Model Teks</text>
+  <text x="1212" y="292" class="tiny" text-anchor="end">belum tersedia</text>
+  <text x="860" y="322" class="small">Dataset latih</text>
+  <text x="1212" y="322" class="tiny" text-anchor="end">164.972 email</text>
+  <text x="860" y="352" class="small">Terakhir dilatih</text>
+  <text x="1212" y="352" class="tiny" text-anchor="end">—</text>
+  <text x="860" y="382" class="small">Metrik</text>
+  <text x="1212" y="382" class="tiny" text-anchor="end">—</text>
+
+  <rect x="860" y="400" width="352" height="70" class="dash"/>
+  <text x="876" y="424" class="small">Model ML belum tersedia.</text>
+  <text x="876" y="444" class="small">Scan tetap memakai rule + intel.</text>
+  <text x="876" y="462" class="tiny">Halaman Metodologi menampilkan status ini.</text>
+
+  <!-- Sidebar: etika -->
+  <rect x="840" y="510" width="392" height="146" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="860" y="540" class="h2">CATATAN ETIKA</text>
+  <line x1="840" y1="554" x2="1232" y2="554" class="hair"/>
+  <text x="860" y="582" class="small">Hanya analisis pasif.</text>
+  <text x="860" y="604" class="small">Jangan menguji layanan tanpa izin.</text>
+  <text x="860" y="626" class="small">Jangan buka tautan mencurigakan.</text>
+
+  <!-- Riwayat -->
+  <rect x="48" y="692" width="1184" height="196" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="68" y="722" class="h2">RIWAYAT TERBARU</text>
+  <text x="1212" y="722" class="tiny" text-anchor="end">Lihat semua →</text>
+  <line x1="48" y1="736" x2="1232" y2="736" class="hair"/>
+
+  <line x1="176" y1="736" x2="176" y2="888" class="hair"/>
+  <line x1="296" y1="736" x2="296" y2="888" class="hair"/>
+  <line x1="888" y1="736" x2="888" y2="888" class="hair"/>
+  <line x1="998" y1="736" x2="998" y2="888" class="hair"/>
+
+  <text x="68" y="760" class="h2">WAKTU</text>
+  <text x="188" y="760" class="h2">TIPE</text>
+  <text x="308" y="760" class="h2">INPUT</text>
+  <text x="900" y="760" class="h2">SKOR</text>
+  <text x="1010" y="760" class="h2">VERDICT</text>
+  <line x1="48" y1="772" x2="1232" y2="772" class="hair"/>
+
+  <text x="68" y="800" class="small">16:00</text>
+  <text x="188" y="800" class="small">URL</text>
+  <text x="308" y="800" class="small">http://bca-verifikasi-login.example</text>
+  <text x="900" y="800" class="small">87</text>
+  <text x="1010" y="800" class="small">● Phishing</text>
+  <line x1="48" y1="812" x2="1232" y2="812" class="hair"/>
+
+  <text x="68" y="840" class="small">15:58</text>
+  <text x="188" y="840" class="small">Pesan</text>
+  <text x="308" y="840" class="small">Paket Anda tertahan, bayar di ...</text>
+  <text x="900" y="840" class="small">64</text>
+  <text x="1010" y="840" class="small">● Curiga</text>
+  <line x1="48" y1="852" x2="1232" y2="852" class="hair"/>
+
+  <text x="68" y="880" class="small">15:41</text>
+  <text x="188" y="880" class="small">Email</text>
+  <text x="308" y="880" class="small">invoice_2026.eml</text>
+  <text x="900" y="880" class="small">12</text>
+  <text x="1010" y="880" class="small">● Aman</text>
+
+  <!-- Footer -->
+  <text x="48" y="920" class="tiny">Placeholder wireframe — bukan screenshot aplikasi. Warna, ikon, dan komponen final ditentukan tim frontend.</text>
+</svg>
