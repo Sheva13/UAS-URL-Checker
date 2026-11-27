@@ -19,7 +19,7 @@ Lihat `03_ARCHITECTURE.md` bagian "Struktur repo". Ringkas:
 
 ```
 backend/app/{api,analyzers,scoring,llm,db,core}   # FastAPI
-backend/ml/                                       # train.py, features.py, artifacts/
+backend/ml/                                       # train.py, datasets/, artifacts/ (fitur URL di app/analyzers/)
 backend/tests/
 frontend/                                         # Next.js
 docs/                                             # dokumen ini
@@ -47,6 +47,7 @@ docs/                                             # dokumen ini
 - Rule baru harus punya **ID unik** (`URL_*`, `EML_*`, `MSG_*`) dan didaftarkan di `03_ARCHITECTURE.md` tabel rule.
 - Fungsi jaringan (WHOIS/TLS/HTTP) **selalu** lewat `app/core/safe_net.py` (anti-SSRF, timeout). Dilarang memanggil `requests/httpx/socket` langsung dari analyzer.
 - Tidak ada rahasia di kode. Semua konfigurasi lewat `app/core/config.py` (pydantic-settings) dari env.
+- Fitur ML URL memakai `app/analyzers/features.py` (`FEATURE_NAMES`/`url_feature_vector`); jangan menulis versi fitur kedua di `ml/`.
 
 **TypeScript**
 - `strict: true`. Komponen fungsional. Fetch lewat satu modul `lib/api.ts`.
@@ -62,7 +63,7 @@ docs/                                             # dokumen ini
 - Branch: `feat/<id>-<slug>`, `fix/<slug>`, `docs/<slug>`. Jangan commit langsung ke `main`.
 - Commit: Conventional Commits (`feat:`, `fix:`, `test:`, `docs:`, `chore:`). Satu perubahan logis per commit.
 - **Dilarang commit**: `.env`, API key, token, dataset mentah besar, file `.eml` asli milik orang lain, dump database.
-- `model.pkl` boleh di-commit bila < 25 MB (lihat `07_ML_PLAN.md`).
+- `url_model.pkl`/`text_model.pkl` boleh di-commit bila masing-masing < 25 MB (lihat `07_ML_PLAN.md`); sertakan `metrics.json` + `checksums.txt`. Dataset mentah tidak di-commit.
 
 ## 6. Definition of Done (per task)
 
@@ -80,7 +81,7 @@ docs/                                             # dokumen ini
 - Jangan mengirim isi email/pesan ke LLM tanpa melewati `llm/masking.py`.
 - Jangan menjalankan atau mengunduh sampel phishing/malware sungguhan ke repo. Gunakan sampel sintetis di `backend/tests/fixtures/`.
 - Jangan melakukan scanning/penetration terhadap host mana pun selain fixture lokal atau target berizin.
-- Jangan memakai `eval/exec`, `pickle.load` dari sumber tak tepercaya (hanya `model.pkl` buatan sendiri, diverifikasi checksum).
+- Jangan memakai `eval/exec`, `pickle.load`/`joblib.load` dari sumber tak tepercaya (hanya artefak ML buatan sendiri, diverifikasi checksum).
 
 ## 8. Saat ragu
 

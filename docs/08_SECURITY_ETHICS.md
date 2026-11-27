@@ -75,6 +75,7 @@ Ganti sebelum dikirim: alamat email → `[EMAIL]`, nomor telepon → `[PHONE]`, 
 - [ ] Test XSS: pesan `<script>alert(1)</script>` tampil sebagai teks — **(C)** di UI React (escape default; backend tidak mengembalikan HTML)
 - [ ] Test prompt injection lulus — **(B)** T-08, menunggu LLM (Fase 6)
 - [x] Container API berjalan non-root — `backend/Dockerfile` (`USER appuser`)
+- [x] Artefak ML diverifikasi SHA-256 (`checksums.txt`) sebelum `joblib.load`; checksum salah/hilang → model ditolak, scan tetap jalan — `ml_runtime.py`, `test_ml_runtime.py`
 - [ ] Dependency dipindai (`pip-audit`/`npm audit`) — catat sisa temuan di README (belum dijalankan)
 - [ ] Repo Private & dosen diundang — **masih PUBLIK**, wajib di-Private-kan (`11_REPO_SETUP.md §1`)
 

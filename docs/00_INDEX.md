@@ -15,7 +15,7 @@
 | `04_API_SPEC.md` | Kontrak REST API + skema JSON | Saat membuat endpoint / klien API |
 | `05_DATABASE_ERD.md` | ERD + DDL PostgreSQL | Saat membuat model/migrasi |
 | `06_UIUX_WIREFRAME.md` | Halaman, wireframe ASCII, komponen, state UI | Saat membuat frontend |
-| `07_ML_PLAN.md` | Dataset, fitur, training, evaluasi, `model.pkl` | Saat mengerjakan folder `ml/` |
+| `07_ML_PLAN.md` | Dataset, fitur, training, evaluasi, artefak `url_model.pkl`/`text_model.pkl`, checksum | Saat mengerjakan folder `ml/` |
 | `08_SECURITY_ETHICS.md` | Threat model, anti-SSRF, prompt injection, privasi, etika | Saat menyentuh input/jaringan/LLM |
 | `09_TEST_PLAN.md` | Skenario uji, sampel data sintetis, template bukti | Saat menulis test & README bagian pengujian |
 | `10_TASK_BACKLOG.md` | Epic, user story, acceptance criteria, urutan kerja | Saat memilih tugas berikutnya |

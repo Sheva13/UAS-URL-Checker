@@ -10,7 +10,7 @@ flowchart LR
   W -->|REST /api/v1| A[API<br/>FastAPI :8000]
   A --> AN[Analyzers<br/>url / email / text]
   AN --> RE[Rule Engine]
-  AN --> ML[ML Classifier<br/>model.pkl]
+  AN --> ML[ML Classifier<br/>url_model.pkl + text_model.pkl]
   AN --> TI[Threat Intel<br/>WHOIS, TLS, blocklist]
   TI --> SN[safe_net<br/>anti-SSRF]
   RE --> SC[Scoring]
@@ -29,7 +29,7 @@ flowchart LR
 | Web | Form input, hasil, riwayat, metodologi | `frontend/` |
 | API | Routing, validasi, orkestrasi | `backend/app/api/` |
 | Analyzers | Ekstraksi fitur + rule per tipe input | `backend/app/analyzers/` |
-| ML | Memuat model, `predict_proba` | `backend/app/ml_runtime.py` + `backend/ml/` |
+| ML | Memuat model + artefak, `predict_proba`, fallback | `backend/app/ml_runtime.py` + `backend/ml/` |
 | Threat intel | WHOIS, TLS, blocklist lokal | `backend/app/analyzers/intel.py` |
 | safe_net | Satu-satunya pintu jaringan keluar (anti-SSRF) | `backend/app/core/safe_net.py` |
 | Scoring | Gabung skor + verdict + rekomendasi default | `backend/app/scoring/` |
@@ -81,7 +81,7 @@ Teks → normalisasi → ekstrak URL (→ URL Analyzer) → rule `MSG_*` → mod
 
 ### 3.4 Alur latih model (offline)
 
-Lihat `07_ML_PLAN.md`. Hasil: `backend/ml/artifacts/url_model.pkl`, `text_model.pkl`, `metrics.json`, `checksums.txt`.
+Lihat `07_ML_PLAN.md`. Hasil: `backend/ml/artifacts/url_model.pkl`, `text_model.pkl`, `metrics.json`, `checksums.txt`, `errors_url.json`.
 
 ## 4. Scoring
 
@@ -205,7 +205,7 @@ phishlens/
 └─ backend/
    ├─ app/
    │  ├─ main.py
-   │  ├─ api/{routes_analyze.py,routes_scans.py,routes_meta.py}
+   │  ├─ api/{routes_analyze.py,routes_scans.py,routes_meta.py,routes_model.py}
    │  ├─ analyzers/{url.py,email.py,text.py,intel.py,features.py}
    │  ├─ scoring/{engine.py,recommendations.py}
    │  ├─ llm/{gateway.py,masking.py,prompts.py,schemas.py,providers/{gemini.py,groq.py,anthropic.py,ollama.py,none.py}}
@@ -214,7 +214,7 @@ phishlens/
    │  ├─ data/{brands.json,keywords_id_en.json,suspicious_tlds.json,blocklist/}
    │  ├─ ml_runtime.py
    │  └─ schemas.py
-   ├─ ml/{train.py,features.py,datasets/README.md,artifacts/}
+   ├─ ml/{__init__.py,train.py,datasets/README.md,artifacts/}   # fitur URL tetap di app/analyzers/features.py
    ├─ alembic/
    ├─ tests/{fixtures/,test_*.py}
    ├─ pyproject.toml
@@ -223,7 +223,7 @@ phishlens/
 
 ## 8. Konfigurasi (ringkas, lengkap di `11_REPO_SETUP.md`)
 
-`DATABASE_URL`, `LLM_PROVIDER`, `LLM_MODEL`, `LLM_API_KEY`, `OLLAMA_BASE_URL`, `ENABLE_ACTIVE_CHECKS`, `ENABLE_REDIRECT_EXPAND`, `MAX_EML_BYTES`, `CORS_ORIGINS`, `LOG_LEVEL`.
+`DATABASE_URL`, `ML_ARTIFACTS_DIR`, `LLM_PROVIDER`, `LLM_MODEL`, `LLM_API_KEY`, `OLLAMA_BASE_URL`, `ENABLE_ACTIVE_CHECKS`, `ENABLE_REDIRECT_EXPAND`, `MAX_EML_BYTES`, `CORS_ORIGINS`, `LOG_LEVEL`.
 
 ## 9. Penanganan error
 
@@ -233,5 +233,6 @@ phishlens/
 | File terlalu besar/bukan `.eml` | 413 / 415 |
 | WHOIS/TLS timeout | Indikator `unknown` (tanpa penalti), scan tetap selesai |
 | Model tidak ditemukan | Fallback rule+intel saja; `ml.available=false`; log peringatan |
+| Checksum model salah / `checksums.txt` hilang | Model itu ditolak (tidak di-`joblib.load`); model lain tetap bisa dipakai; `/health` `ml=partial`/`unavailable` |
 | LLM error/timeout/JSON invalid | `llm.enabled=false`, `llm.error` terisi; scan tetap selesai |
 | DB down | 503; `/health` melaporkan komponen yang gagal |

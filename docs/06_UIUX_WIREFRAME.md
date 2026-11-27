@@ -93,7 +93,7 @@ Klik baris → detail. Ikon hapus dengan konfirmasi.
 
 ### 2.4 `/methodology`
 
-Bagian: (1) Alur analisis (diagram), (2) Komponen penilaian + bobot, (3) Model ML: versi, tanggal latih, dataset, metrik (dari `/model/info`), (4) Peran AI & batasannya, (5) Keterbatasan & false positive/negative, (6) Etika & privasi.
+Bagian: (1) Alur analisis (diagram), (2) Komponen penilaian + bobot, (3) Model ML: versi, tanggal latih, dataset, metrik (dari `/model/info`; bila `url_model`/`text_model` bernilai `null`, tampilkan "Model belum tersedia"), (4) Peran AI & batasannya, (5) Keterbatasan & false positive/negative, (6) Etika & privasi.
 
 ## 3. Komponen
 
@@ -118,6 +118,7 @@ Bagian: (1) Alur analisis (diagram), (2) Komponen penilaian + bobot, (3) Model M
 | Error validasi | Pesan merah di bawah input, tidak mengosongkan input |
 | Error jaringan/API | Banner "Server tidak dapat dihubungi", tombol coba lagi |
 | LLM nonaktif/gagal | Kartu AI menampilkan "Penjelasan AI tidak tersedia", hasil lain tetap tampil |
+| Model ML belum tersedia | Halaman Metodologi menampilkan "Model belum tersedia" (bukan error); hasil scan tetap memakai rule+intel |
 | Riwayat kosong | "Belum ada analisis. Coba periksa sebuah URL." |
 | Hasil safe | Tetap tampilkan catatan "Aman bukan jaminan mutlak" |
 

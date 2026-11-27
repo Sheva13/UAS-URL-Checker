@@ -4,7 +4,7 @@
 > ubah status task yang berubah, dan perbarui baris "Terakhir diperbarui" (tanggal + commit).
 > Rencana lengkap + acceptance criteria tiap task ada di [`10_TASK_BACKLOG.md`](10_TASK_BACKLOG.md).
 
-**Terakhir diperbarui:** 2026-11-15 · commit terakhir `79cbba5` · branch `main`
+**Terakhir diperbarui:** 2026-11-27 · commit terakhir `7fe09c1` · branch `main`
 
 ## Legenda
 
@@ -32,14 +32,14 @@
 | 0 — Fondasi | T0.1–T0.5 | Infra/repo | A | ✅ Selesai | CI (T0.5) termasuk. ⚠️ Repo masih **PUBLIK** → wajib di-Private-kan (`11_REPO_SETUP.md §1`). |
 | 1 — Database & kerangka analisis | T1.1–T1.4 | **Backend** | A | ✅ Selesai | T1.1–T1.4 ✅ (model + migrasi, skema Pydantic, scoring, CRUD/riwayat). |
 | 2 — `safe_net` & URL Analyzer | T2.1–T2.6 | **Backend** | A | ✅ Selesai | safe_net anti-SSRF, fitur+rule `URL_*`, intel (WHOIS/TLS/cache), blocklist, `POST /analyze/url`. |
-| 3 — ML | T3.1–T3.7 | **ML (backend)** | B | ⬜ | Independen di folder `ml/`; ekspos interface ke A. `ml_runtime` (stub) sudah disiapkan A. |
+| 3 — ML | T3.1–T3.7 | **ML (backend)** | B | 🔄 Sebagian | Infrastruktur runtime + `/model/info` + vektor fitur ✅; dataset & training (T3.1/T3.3/T3.5/T3.6) dikerjakan B berikutnya. |
 | 4 — Pesan & Email | T4.1–T4.6 | **Backend** | A | ✅ Selesai | Rule `MSG_*`/`EML_*`, parser `.eml`, `/analyze/message` & `/analyze/email`, rate-limit + batas ukuran. |
 | 5 — Frontend | T5.1–T5.8 | **Frontend** | C | ⬜ | Bisa mulai dari `04_API_SPEC.md` + mock, tanpa menunggu backend. |
 | 6 — LLM (Should) | T6.1–T6.6 | **ML/backend** | B | ⏭️ | Opsional, dipotong bila waktu mepet. |
 | 7 — Finishing | T7.1–T7.7 | Lintas | A/B/C | 🔄 Sebagian | T7.4 hardening backend sebagian ✅ (lihat `08_SECURITY_ETHICS.md §6`). |
 
-**Progres task Must: 20 dari 40** — Fase 0–2 & 4 (seluruh porsi backend/Sheva) selesai **+ T0.5 (Should)**.
-Sisa: Fase 3 (ML/B), Fase 5 (Frontend/C), dan sebagian Fase 7 (finishing bersama).
+**Progres task Must: 22 dari 40** — Fase 0–2 & 4 (seluruh porsi backend/Sheva) selesai, ditambah T3.2 & T3.4 (infrastruktur ML) **+ T0.5 (Should)**.
+Sisa: T3.1/T3.3/T3.5/T3.6 (dataset & training, B), T3.7 halaman Metodologi (C), Fase 5 (Frontend/C), dan sebagian Fase 7 (finishing bersama).
 
 ## Papan task detail
 
@@ -71,15 +71,15 @@ Sisa: Fase 3 (ML/B), Fase 5 (Frontend/C), dan sebagian Fase 7 (finishing bersama
 | T2.6 | Endpoint `POST /analyze/url` + simpan ke DB | Must | A | ✅ | `analyzer.scan_url` + `routes_analyze.py`; `test_api_analyze.py` |
 
 ### Fase 3 — ML
-| ID | Task | Pri | Owner | Status |
+| ID | Task | Pri | Owner | Status | Bukti / catatan |
 |---|---|---|---|---|
-| T3.1 | Unduh/susun dataset URL + `datasets/README.md` | Must | B | ⬜ |
-| T3.2 | `ml/features.py` + test | Must | B | ⬜ |
-| T3.3 | `ml/train.py` URL model (group split, CV, `metrics.json`, checksums) | Must | B | ⬜ |
-| T3.4 | `ml_runtime.py` + integrasi ke scoring + fallback | Must | B | ⬜ |
-| T3.5 | Dataset teks (Inggris + 150–300 sintetis Indonesia) | Must | B | ⬜ |
-| T3.6 | Latih text model + integrasi | Must | B | ⬜ |
-| T3.7 | Endpoint `/model/info` + halaman Metodologi | Must | B/C | ⬜ *(endpoint B, halaman C)* |
+| T3.1 | Unduh/susun dataset URL + `datasets/README.md` | Must | B | ⬜ | Menunggu pengerjaan dataset oleh B |
+| T3.2 | `app/analyzers/features.py` + `FEATURE_NAMES`/`url_feature_vector` + test | Must | B | ✅ | `url_feature_vector` (tanpa `registered_domain`); `test_features.py` |
+| T3.3 | `ml/train.py` URL model (group split, CV, `metrics.json`, checksums) | Must | B | ⬜ | Menunggu dataset |
+| T3.4 | `ml_runtime.py` (checksum, versi nyata, fallback per model) + integrasi | Must | B | ✅ | `ml_runtime.py`; `test_ml_runtime.py` (checksum salah/hilang, parsial, fallback) |
+| T3.5 | Dataset teks (Inggris + 150–300 sintetis Indonesia) | Must | B | ⬜ | — |
+| T3.6 | Latih text model + integrasi | Must | B | ⬜ | — |
+| T3.7 | Endpoint `/model/info` + halaman Metodologi | Must | B/C | 🔄 | Endpoint ✅ `routes_model.py` + `test_model_info.py`; halaman C ⬜ |
 
 ### Fase 4 — Pesan & Email (F3, F2)
 | ID | Task | Pri | Owner | Status | Bukti / commit |
@@ -147,7 +147,8 @@ Tiap aliran punya titik mulai yang **tidak bergantung** pada orang lain:
   menukar mock → API asli saat backend siap. Tidak ada blocking.
 - **B (ML) tidak menunggu A.** Semua kerja B ada di folder `ml/` (dataset, fitur, training) — mandiri.
   B mengekspos **interface** `app/ml_runtime.py`:
-  `get_url_probability(url) -> float | None` dan `get_text_probability(text) -> float | None`
+  `get_ml_runtime().predict_url(url) -> float | None` dan
+  `get_ml_runtime().predict_text(text) -> float | None`
   (kembalikan `None` bila model belum ada). A kode scoring memakai interface ini; selama B belum jadi,
   nilainya `None` → `ml.available=false` dan **scan tetap jalan** (sesuai AC T3.4, memang didesain fallback).
   Jadi A dan B jalan paralel tanpa saling tunggu.
@@ -163,13 +164,14 @@ Usahakan **hanya pemilik** yang mengedit area ini:
 | Owner | Folder/file yang dipegang |
 |---|---|
 | **A** | `backend/app/{db,scoring,analyzers,core/safe_net.py}`, `backend/app/api/{routes_analyze.py,routes_scans.py,routes_meta.py}`, `backend/app/data/*.json`, `backend/app/main.py` (registrasi router), `backend/tests/test_{analyzer,text_rules,email_parser,api_analyze,api_scans,db_integration,robustness}.py` |
-| **B** | `backend/ml/**`, `backend/app/ml_runtime.py`, `backend/app/api/routes_model.py`, `backend/tests/test_ml_*`, `backend/ml/datasets/README.md`, `backend/pyproject.toml` (dependensi ML) |
+| **B** | `backend/ml/**`, `backend/app/ml_runtime.py`, `backend/app/api/routes_model.py`, `backend/tests/test_ml_runtime.py`, `backend/tests/test_model_info.py`, `backend/pyproject.toml` (dependensi ML); shared: `backend/app/analyzers/features.py` (`FEATURE_NAMES`/`url_feature_vector`), `backend/app/core/config.py` (`ML_ARTIFACTS_DIR`), `backend/app/main.py` (1 baris router) |
 | **C** | `frontend/**` (semua), `README.md` (bagian 1/2/5/7/10 + screenshot), `docs/` (bila perlu, koordinasi) |
 
 **File bersama (sentuh minimal, umumkan di grup):**
-- `backend/app/main.py` — **hanya A** menambah `include_router`. B/C titip 1 baris ke A (atau PR 1 baris).
-- `backend/app/core/config.py` — tambah setting baru = PR kecil, sebutkan di grup.
-- `backend/pyproject.toml` — dependensi: B untuk ML, orang lain jangan sentuh tanpa info.
+- `backend/app/main.py` — registrasi router. `routes_model` sudah terdaftar (B); router baru lain koordinasi dengan A.
+- `backend/app/core/config.py` — tambah setting baru = PR kecil, sebutkan di grup. `ML_ARTIFACTS_DIR` sudah ditambahkan.
+- `backend/app/analyzers/features.py` — shared: `FEATURE_NAMES`/`url_feature_vector` untuk ML; mengubahnya = retrain model.
+- `backend/pyproject.toml` — dependensi ML (`scikit-learn`, `joblib`) sudah ditambahkan; orang lain jangan sentuh tanpa info.
 - `04_API_SPEC.md`, `05_DATABASE_ERD.md`, `STATUS.md`, `10_TASK_BACKLOG.md` — dokumen bersama.
 
 ### Aturan anti-bentrok (wajib)
@@ -189,7 +191,7 @@ Usahakan **hanya pemilik** yang mengedit area ini:
 |---|---|---|---|
 | **1 — mulai paralel** | T1.2 → T1.3 → T1.4; lalu T2.1/T2.2/T2.3 | T3.1 → T3.2 → T3.3 (dataset, fitur, train) | T5.1 (`types/api` dari spec) → T5.2/T5.3 (dengan mock) |
 | **2 — bangun fitur** | T2.4/T2.5/T2.6 (endpoint URL) → T4.1–T4.6 (pesan/email) | T3.4/T3.5/T3.6 (runtime teks + integrasi), T3.7 | T5.4/T5.5/T5.6 (detail, riwayat, metodologi) |
-| **3 — integrasi** | gabungkan endpoint + integrasi `ml_runtime` | serahkan `model.pkl` + `metrics.json` | tukar mock → API asli, T5.7/T5.8 |
+| **3 — integrasi** | gabungkan endpoint + integrasi `ml_runtime` | serahkan `url_model.pkl` + `text_model.pkl` + `metrics.json` + `checksums.txt` | tukar mock → API asli, T5.7/T5.8 |
 | **4 — finishing** | T7.1, T7.4, T7.6 | (bantu T7.1 data ML) | T7.2, T7.3, T7.5 |
 | **5 — bersama** | T7.7 latihan penjelasan (semua) | T7.7 | T7.7 |
 
@@ -200,7 +202,7 @@ Usahakan **hanya pemilik** yang mengedit area ini:
 - **Menjalankan:** `docker compose up --build` (mode Docker) — default `.env.example` sudah siap. Mode native ada di `README §6`.
 - **Akses DB dari host (DBeaver/psql):** host `localhost`, **port `5433`** (dipetakan dari 5432 container agar tidak bentrok dengan PostgreSQL lokal di 5432), database/user `phishlens`, password `change_me_local_only`. DB harus hidup (`docker compose up -d db`).
 - **5 tabel fisik** saat ini: `scans`, `indicators`, `extracted_urls`, `domain_cache` (+ `alembic_version` bookkeeping Alembic). Tabel `feedback` **sengaja belum dibuat** (Could/C2 — lihat `05_DATABASE_ERD.md`).
-- **Test/lint backend:** `cd backend && .venv/bin/python -m pytest -q && .venv/bin/ruff check .` → saat ini **147 test lulus (PostgreSQL), ruff bersih**. Test memakai **PostgreSQL sungguhan** (bukan SQLite) via `TEST_DATABASE_URL` (default `...@127.0.0.1:5433/phishlens_test`), isolasi transaksi per-test.
+- **Test/lint backend:** `cd backend && .venv/bin/python -m pytest -q && .venv/bin/ruff check .` → saat ini **165 test lulus (PostgreSQL), ruff bersih**. Test memakai **PostgreSQL sungguhan** (bukan SQLite) via `TEST_DATABASE_URL` (default `...@127.0.0.1:5433/phishlens_test`), isolasi transaksi per-test. Test ML memakai model kecil fixture (bukan artefak produksi).
 - **DBeaver (Flatpak) & driver PostgreSQL:** unduhan driver otomatis bawaan gagal karena memakai versi dinamis `RELEASE` (tak didukung Maven Central) + IP jaringan diblokir. Jar `postgresql-42.7.13.jar` sudah diunduh manual dari `jdbc.postgresql.org` dan tersedia lokal; pemasangan lewat **Driver Manager → PostgreSQL → Libraries → Add File** (hapus entri `RELEASE`/postgis/waffle yang merah). Alternatif tanpa DBeaver: pakai `psql`.
 
 ## Untuk teman: urutan baca

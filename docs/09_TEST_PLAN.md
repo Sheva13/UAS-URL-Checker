@@ -41,15 +41,16 @@ Struktur `backend/tests/`:
 | File | Cakupan |
 |---|---|
 | `test_url_rules.py` | Setiap rule `URL_*` dengan input pasti (positif + negatif) |
-| `test_features.py` | `extract_url_features` konsisten (training = inferensi) |
+| `test_features.py` | `extract_url_features` + `FEATURE_NAMES`/`url_feature_vector` konsisten (training = inferensi) |
 | `test_email_parser.py` | Parse header, auth results, link mismatch, lampiran (fixture `.eml`) |
 | `test_text_rules.py` | Rule `MSG_*`, kamus Indonesia & Inggris |
 | `test_scoring.py` | Rumus skor, normalisasi bobot, override, ambang verdict |
 | `test_safe_net.py` | IP privat/loopback/metadata ditolak, port non-80/443 ditolak, DNS rebinding (mock resolver) |
-| `test_llm_gateway.py` | Masking PII, JSON invalid → fallback, clamp ±10, injection tidak menurunkan verdict (provider palsu) |
+| `test_llm_gateway.py` | Masking PII, JSON invalid → fallback, clamp ±10, injection tidak menurunkan verdict (provider palsu) — **Fase 6/Should, belum ada** |
 | `test_api_analyze.py` | Endpoint (httpx `TestClient`): 200, 422, 413, 415; skema respons |
 | `test_api_scans.py` | Riwayat, filter, paginasi, hapus, ekspor |
-| `test_ml_runtime.py` | Muat model kecil fixture, fallback saat model hilang |
+| `test_ml_runtime.py` | Muat model kecil fixture; checksum valid/salah/hilang; model parsial; fallback saat model hilang; prediksi 0..1 |
+| `test_model_info.py` | `/model/info` 200, model `null`, status LLM, statistik blocklist |
 
 Aturan:
 - **Mock** semua jaringan (WHOIS, TLS, LLM). Test tidak boleh menyentuh internet.
@@ -155,7 +156,8 @@ Bug yang lebih mungkin: **input aneh** dan **jaringan**. Test di bawah menjaga a
    selesai, indikator "unknown" tanpa penalti. `test_intel.py`.
 3. **Anti-SSRF** (T-09) termasuk domain yang me-resolve ke IP privat. `test_safe_net.py`.
 4. **LLM gagal** (timeout/JSON rusak/key salah) → `llm.enabled=false`, scan tetap selesai (T-12).
-5. **Konsistensi fitur ML** — fungsi fitur sama untuk training & inferensi (tim ML/B).
+5. **Konsistensi fitur ML** — `FEATURE_NAMES`/`url_feature_vector` sama untuk training & inferensi;
+   `registered_domain` (string) tidak boleh masuk vektor. `test_features.py`.
 6. **Batas ukuran** (T-10): upload 3 MB → 413, teks > 5000 → 422. `test_api_analyze.py`.
 
 **Prioritas sedang (murah, nilai besar):**
@@ -164,7 +166,9 @@ Bug yang lebih mungkin: **input aneh** dan **jaringan**. Test di bawah menjaga a
 8. **Dua request bersamaan domain sama** (`ThreadPoolExecutor` 5 thread) → tanpa error duplicate key
    (cache `ON CONFLICT DO UPDATE`). Lihat `test_db_integration.py`.
 9. **Datetime WHOIS** naive/list/None tetap diproses. `test_intel.py`.
-10. **Idempotensi** — input sama dua kali → skor sama (kecuali LLM).
+10. **Artefak ML rusak** — checksum salah/hilang → model ditolak, scan tetap selesai,
+    `/model/info` mengembalikan `null`. `test_ml_runtime.py`.
+11. **Idempotensi** — input sama dua kali → skor sama (kecuali LLM).
 
 **Titik race yang dijaga:** `domain_cache` → `INSERT ... ON CONFLICT DO UPDATE`; analyzer jaringan
 memakai `def` biasa (dijalankan FastAPI di threadpool, bukan `async` blocking); rate limit in-memory

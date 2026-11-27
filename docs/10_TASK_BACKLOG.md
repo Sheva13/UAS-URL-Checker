@@ -52,15 +52,17 @@ Legenda: **Must / Should / Could** (lihat `02_MVP_SCOPE.md`).
 | ID | Task | Est | Pri |
 |---|---|---|---|
 | T3.1 | Unduh/susun dataset URL + `datasets/README.md` | M | Must |
-| T3.2 | `ml/features.py` (fungsi tunggal) + test | M | Must |
-| T3.3 | `ml/train.py` URL model: group split, CV, metrik, `metrics.json`, `checksums.txt`, daftar FP/FN | L | Must |
-| T3.4 | `ml_runtime.py` + integrasi ke scoring + fallback | M | Must |
+| T3.2 | Verifikasi `app/analyzers/features.py` + `FEATURE_NAMES`/`url_feature_vector` + test konsistensi | M | Must |
+| T3.3 | `ml/train.py` URL model: group split, CV, metrik, `metrics.json`, `checksums.txt`, `errors_url.json` | L | Must |
+| T3.4 | `ml_runtime.py` (checksum, versi nyata, fallback per model) + integrasi scoring | M | Must |
 | T3.5 | Dataset teks (Inggris + 150–300 sintetis Indonesia) | M | Must |
 | T3.6 | Latih text model + integrasi | M | Must |
 | T3.7 | Endpoint `/model/info` + halaman Metodologi memakai datanya | S | Must |
 
-**AC T3.3:** menjalankan `python -m ml.train` dari nol menghasilkan artefak + metrik; `.pkl` < 25 MB; seed tetap.
-**AC T3.4:** tanpa file model → `ml.available=false`, scan tetap jalan; checksum salah → model ditolak.
+**AC T3.2:** `FEATURE_NAMES`/`url_feature_vector` memakai `extract_url_features` yang sama untuk training & inferensi; test memastikan tidak ada fitur string (`registered_domain`) yang masuk vektor.
+**AC T3.3:** menjalankan `python -m ml.train` dari folder `backend/` menghasilkan artefak + metrik; `.pkl` < 25 MB per file; seed tetap.
+**AC T3.4:** tanpa file model → `ml.available=false`, scan tetap jalan; checksum salah → model ditolak; model parsial → `/health` `ml=partial`.
+**AC T3.7:** `GET /model/info` selalu 200; model belum ada → `url_model`/`text_model` bernilai `null`; `blocklist.entries`/`updated_at` terisi.
 
 ## Fase 4 — Pesan & Email (F3, F2)
 

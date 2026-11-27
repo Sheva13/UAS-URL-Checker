@@ -37,11 +37,14 @@ node_modules/
 out/
 
 # data & model besar
+# Dataset mentah tidak di-commit; teks sintetis kecil boleh (tanpa PII).
 backend/ml/datasets/*
 !backend/ml/datasets/README.md
+!backend/ml/datasets/text_id.jsonl
 *.csv
 !backend/tests/fixtures/*.csv
 *.sqlite3
+# Artefak model (.pkl) boleh di-commit bila < 25 MB (lihat AGENTS.md §5).
 
 # OS/IDE
 .DS_Store
@@ -73,6 +76,10 @@ RATE_LIMIT_PER_MINUTE=30
 ENABLE_ACTIVE_CHECKS=true
 ENABLE_REDIRECT_EXPAND=false
 ACTIVE_CHECK_TIMEOUT_SECONDS=4
+
+# --- ML ---
+# Kosong = backend/ml/artifacts (default).
+ML_ARTIFACTS_DIR=
 
 # --- LLM (opsional) ---
 # none | gemini | groq | anthropic | ollama

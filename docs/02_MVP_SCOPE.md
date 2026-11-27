@@ -7,7 +7,7 @@ Aturan: **Must** wajib selesai sebelum mengerjakan **Should**; **Should** sebelu
 | # | Item | Catatan |
 |---|---|---|
 | M1 | URL Analyzer: rule lexical + typosquat + (domain age, TLS) + blocklist lokal | Tanpa redirect-expand |
-| M2 | Model ML URL (Random Forest) terlatih + `model.pkl` | Fitur lexical dari string URL |
+| M2 | Model ML URL (Random Forest) terlatih + artefak `url_model.pkl`/`text_model.pkl` | Fitur lexical dari string URL; teks memakai TF-IDF + LogReg |
 | M3 | Email Analyzer: parse `.eml`, SPF/DKIM/DMARC, mismatch pengirim, link mismatch, lampiran berbahaya, ekstrak URL → M1 | Upload file saja |
 | M4 | Message Analyzer: rule `MSG_*` + ML teks (TF-IDF + LogReg) | Bahasa Indonesia + Inggris |
 | M5 | Risk scoring + verdict + daftar indikator | Rumus di `03_ARCHITECTURE.md` |

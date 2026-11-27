@@ -71,6 +71,7 @@ Catatan:
 - `target_url` (opsional) hanya terisi untuk `type=url`: URL utuh tanpa masking (objek analisis). Untuk email/pesan bernilai `null`.
 - `recommendations` (default, dihasilkan rule) **selalu ada**; `llm.recommendations` hanya jika LLM aktif.
 - `llm` selalu ada; saat nonaktif: `{"enabled": false, "provider": "none", ...null}`.
+- `ml.available` = model yang relevan untuk scan ini benar-benar dipakai; `model_version`/`probability` bernilai `null` bila model tidak tersedia. Untuk email, `model_version` mengikuti model teks bila teks ML dipakai, selain itu model URL.
 - Untuk `type=email`, tambahan `email` (lihat bawah). Untuk `type=message`, `extracted_urls` boleh kosong.
 
 ### EmailDetails (hanya type=email)
@@ -150,20 +151,43 @@ Mengembalikan `ScanResult` sebagai unduhan (`Content-Disposition: attachment; fi
 
 ```json
 {
-  "url_model": { "version": "url-rf-2026-11-15", "metrics": { "precision": 0.93, "recall": 0.91, "f1": 0.92 }, "trained_on": "..." },
-  "text_model": { "version": "text-lr-2026-11-15", "metrics": { "precision": 0.9, "recall": 0.88, "f1": 0.89 } },
-  "llm": { "provider": "gemini", "model": "…", "enabled": true },
-  "blocklist": { "entries": 12345, "updated_at": "2026-11-14T00:00:00Z" }
+  "url_model": {
+    "version": "url-rf-2026-11-27",
+    "trained_on": "2026-11-27",
+    "dataset": { "source": "OpenPhish + Tranco", "n_train": 16000, "n_test": 4000 },
+    "metrics": { "precision": 0.93, "recall": 0.91, "f1": 0.92, "roc_auc": 0.97 }
+  },
+  "text_model": {
+    "version": "text-lr-2026-11-27",
+    "trained_on": "2026-11-27",
+    "dataset": { "source": "Nazario + SMS spam + sintetis ID", "n_train": 8000, "n_test": 2000 },
+    "metrics": { "precision": 0.90, "recall": 0.88, "f1": 0.89, "roc_auc": 0.95 }
+  },
+  "llm": { "provider": "none", "model": "", "enabled": false },
+  "blocklist": { "entries": 3, "updated_at": "2026-11-27T00:00:00Z" }
 }
 ```
 (Angka di atas contoh format, bukan hasil sebenarnya.)
+
+Catatan:
+- Selalu **200**, termasuk saat model belum tersedia.
+- `url_model`/`text_model` bernilai `null` bila model tidak dimuat (belum dilatih, checksum salah, atau file rusak). Frontend menampilkan "Model belum tersedia".
+- `version` dibaca dari `metrics.json`; `trained_on`, `dataset`, dan `metrics` boleh `null` bila `metrics.json` tidak lengkap.
+- `metrics` berisi `precision`, `recall`, `f1`, `roc_auc` — angka aktual, bukan target.
+- `llm.enabled=false` bila `LLM_PROVIDER=none`.
+- `blocklist.updated_at=null` bila file blocklist tidak ada.
 
 ### GET `/health`
 
 ```json
 { "status": "ok", "components": { "db": "ok", "ml": "ok", "llm": "disabled", "blocklist": "ok" } }
 ```
-`status` = `degraded` bila komponen non-kritis bermasalah (DB tak terjangkau → `db: "unknown"`, atau model ML belum tersedia → `ml: "unavailable"`). Endpoint tetap mengembalikan **200** (dipakai sebagai readiness, bukan liveness keras) agar aplikasi tetap bisa dipantau saat model ML belum siap.
+`components.ml` ∈ `ok | partial | unavailable`:
+- `ok`: model URL & teks keduanya dimuat;
+- `partial`: hanya salah satu model tersedia;
+- `unavailable`: tidak ada model yang dimuat.
+
+`status` = `degraded` bila komponen non-kritis bermasalah (DB tak terjangkau → `db: "unknown"`, atau `ml` bukan `ok`). Endpoint tetap mengembalikan **200** (dipakai sebagai readiness, bukan liveness keras) agar aplikasi tetap bisa dipantau saat model ML belum siap.
 
 ## 4. Aturan kontrak
 
