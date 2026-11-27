@@ -53,7 +53,16 @@ def health(settings: Annotated[Settings, Depends(get_settings)]) -> HealthRespon
     """
     llm_status = "disabled" if settings.llm_provider == "none" else settings.llm_provider
     db_status = _db_status()
-    ml_status = "ok" if get_ml_runtime().available else "unavailable"
+    ml = get_ml_runtime()
+    # getattr menjaga kompatibilitas dengan runtime lama/fake yang hanya punya `available`.
+    url_ok = getattr(ml, "url_available", ml.available)
+    text_ok = getattr(ml, "text_available", ml.available)
+    if url_ok and text_ok:
+        ml_status = "ok"
+    elif url_ok or text_ok:
+        ml_status = "partial"
+    else:
+        ml_status = "unavailable"
 
     degraded = db_status != "ok" or ml_status != "ok"
     return HealthResponse(

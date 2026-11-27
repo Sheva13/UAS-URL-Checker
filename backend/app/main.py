@@ -12,7 +12,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from app.api import routes_analyze, routes_meta, routes_scans
+from app.api import routes_analyze, routes_meta, routes_model, routes_scans
 from app.core.config import get_settings
 from app.core.errors import AppError
 
@@ -42,6 +42,7 @@ def create_app() -> FastAPI:
     )
 
     application.include_router(routes_meta.router, prefix=API_PREFIX)
+    application.include_router(routes_model.router, prefix=API_PREFIX)
     application.include_router(routes_analyze.router, prefix=API_PREFIX)
     application.include_router(routes_scans.router, prefix=API_PREFIX)
 

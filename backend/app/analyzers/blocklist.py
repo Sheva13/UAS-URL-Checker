@@ -5,6 +5,7 @@ Blocklist disimpan sebagai file teks (satu domain per baris, `#` = komentar) di
 mtime file, sehingga aman dipanggil sering tanpa membaca disk berulang.
 """
 
+from datetime import UTC, datetime
 from pathlib import Path
 
 from app.analyzers.base import Indicator
@@ -49,6 +50,21 @@ def is_blocklisted(host: str, path: Path | None = None) -> bool:
     if len(labels) > 2:
         return ".".join(labels[-2:]) in domains
     return False
+
+
+def blocklist_stats(path: Path | None = None) -> tuple[int, datetime | None]:
+    """Jumlah domain dan waktu file terakhir diubah (UTC).
+
+    ``(0, None)`` bila file blocklist tidak ada atau tidak bisa dibaca, sehingga
+    endpoint ``/model/info`` tetap aman dipanggil.
+    """
+    p = path or _BLOCKLIST_PATH
+    try:
+        mtime = p.stat().st_mtime
+        domains = load_blocklist(p)
+    except OSError:
+        return 0, None
+    return len(domains), datetime.fromtimestamp(mtime, tz=UTC)
 
 
 def blocklist_indicator(host: str, path: Path | None = None) -> Indicator | None:

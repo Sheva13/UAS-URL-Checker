@@ -163,3 +163,48 @@ def extract_url_features(url: str) -> dict:
         "registered_domain": reg_domain,
         "is_official_brand_domain": reg_domain in _OFFICIAL_DOMAINS,
     }
+
+
+# Urutan fitur numerik untuk model ML. Ini adalah kontrak train/inferensi:
+# mengubah isi atau urutan berarti model harus dilatih ulang. ``registered_domain``
+# sengaja tidak dipakai karena berupa string (bukan fitur numerik).
+FEATURE_NAMES: tuple[str, ...] = (
+    "len_url",
+    "len_host",
+    "len_path",
+    "len_query",
+    "n_dots",
+    "n_hyphens",
+    "n_underscores",
+    "n_digits",
+    "n_special",
+    "digit_ratio",
+    "n_at",
+    "n_percent",
+    "n_slash",
+    "is_ip_host",
+    "n_subdomains",
+    "has_punycode",
+    "tld_suspicious",
+    "host_entropy",
+    "has_port",
+    "is_https",
+    "has_userinfo",
+    "n_sensitive_keywords",
+    "brand_in_subdomain_or_path",
+    "min_levenshtein_to_brand",
+    "is_shortener",
+    "path_depth",
+    "n_params",
+    "is_official_brand_domain",
+)
+
+
+def url_feature_vector(url: str) -> list[float]:
+    """Vektor fitur numerik dengan urutan tetap untuk training dan inferensi.
+
+    Selalu memakai :func:`extract_url_features` sebagai satu-satunya sumber
+    perhitungan, sehingga tidak ada dua versi logika fitur.
+    """
+    feats = extract_url_features(url)
+    return [float(feats[name]) for name in FEATURE_NAMES]

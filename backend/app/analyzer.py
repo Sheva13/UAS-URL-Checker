@@ -167,8 +167,8 @@ def scan_url(
         scores=outcome.scores,
         indicators=indicators,
         ml_info={
-            "available": ml.available,
-            "model_version": ml.url_version,
+            "available": ml_prob is not None,
+            "model_version": ml.url_version if ml_prob is not None else None,
             "probability": ml_prob,
         },
         recommendations=recs,
@@ -205,8 +205,8 @@ def scan_message(
         scores=outcome.scores,
         indicators=indicators,
         ml_info={
-            "available": ml.available,
-            "model_version": ml.text_version,
+            "available": ml_prob is not None,
+            "model_version": ml.text_version if ml_prob is not None else None,
             "probability": ml_prob,
         },
         extracted_urls=extracted,
@@ -249,6 +249,12 @@ def scan_email(
         ml_prob = 0.6 * text_ml + 0.4 * url_ml
     else:
         ml_prob = text_ml if text_ml is not None else url_ml
+    if ml_prob is None:
+        ml_version = None
+    elif text_ml is not None:
+        ml_version = ml.text_version
+    else:
+        ml_version = ml.url_version
     outcome = score_scan(
         indicators,
         ml_probability=ml_prob,
@@ -268,8 +274,8 @@ def scan_email(
         scores=outcome.scores,
         indicators=indicators,
         ml_info={
-            "available": ml.available,
-            "model_version": ml.text_version,
+            "available": ml_prob is not None,
+            "model_version": ml_version,
             "probability": ml_prob,
         },
         extracted_urls=extracted,

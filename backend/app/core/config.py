@@ -26,6 +26,10 @@ class Settings(BaseSettings):
     enable_redirect_expand: bool = False
     active_check_timeout_seconds: int = 4
 
+    # --- ML ---
+    # Kosong = backend/ml/artifacts (lihat app/ml_runtime.py).
+    ml_artifacts_dir: str = ""
+
     # --- LLM (opsional) ---
     llm_provider: str = "none"  # none | gemini | groq | anthropic | ollama
     llm_model: str = ""

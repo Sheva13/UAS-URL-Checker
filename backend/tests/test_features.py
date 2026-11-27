@@ -2,7 +2,12 @@
 
 import pytest
 
-from app.analyzers.features import extract_url_features, registered_domain
+from app.analyzers.features import (
+    FEATURE_NAMES,
+    extract_url_features,
+    registered_domain,
+    url_feature_vector,
+)
 
 
 def test_fitur_dasar():
@@ -58,3 +63,23 @@ def test_registered_domain():
 def test_official_brand_domain():
     assert extract_url_features("https://www.google.com")["is_official_brand_domain"] is True
     assert extract_url_features("http://google-login.example")["is_official_brand_domain"] is False
+
+
+def test_feature_vector_kontrak_numerik():
+    """Vektor ML = semua fitur numerik, tanpa `registered_domain` (string)."""
+    feats = extract_url_features("https://www.google.com/search?q=abc")
+    assert set(FEATURE_NAMES) == set(feats) - {"registered_domain"}
+    assert len(FEATURE_NAMES) == len(set(FEATURE_NAMES))
+
+    vector = url_feature_vector("https://www.google.com/search?q=abc")
+    assert len(vector) == len(FEATURE_NAMES)
+    assert all(isinstance(value, float) for value in vector)
+    # Urutan dibekukan: elemen pertama selalu len_url.
+    assert vector[0] == float(feats["len_url"])
+
+
+@pytest.mark.parametrize("url", ["", "http://[::1", "a" * 5000, "javascript:alert(1)"])
+def test_feature_vector_input_aneh_tidak_crash(url):
+    vector = url_feature_vector(url)
+    assert len(vector) == len(FEATURE_NAMES)
+    assert all(isinstance(value, float) for value in vector)

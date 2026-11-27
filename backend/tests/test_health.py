@@ -22,7 +22,13 @@ def override_settings(monkeypatch):
     """Kembalikan fungsi untuk set env & override get_settings; bersihkan setelahnya."""
 
     def _apply(**env: str) -> None:
-        for key in ("LLM_PROVIDER", "DATABASE_URL", "CORS_ORIGINS", "LOG_LEVEL"):
+        for key in (
+            "LLM_PROVIDER",
+            "DATABASE_URL",
+            "CORS_ORIGINS",
+            "LOG_LEVEL",
+            "ML_ARTIFACTS_DIR",
+        ):
             monkeypatch.delenv(key, raising=False)
         for key, value in env.items():
             monkeypatch.setenv(key, value)
@@ -65,6 +71,22 @@ def test_health_degraded_when_ml_unavailable(override_settings, monkeypatch) -> 
     body = client.get("/api/v1/health").json()
     assert body["status"] == "degraded"
     assert body["components"]["ml"] == "unavailable"
+
+
+def test_health_degraded_when_ml_partial(override_settings, monkeypatch) -> None:
+    """Satu model ML tersedia -> `partial`, bukan `ok`."""
+    monkeypatch.setattr(routes_meta, "_db_status", lambda: "ok")
+
+    class _PartialMl:
+        available = True
+        url_available = True
+        text_available = False
+
+    monkeypatch.setattr(routes_meta, "get_ml_runtime", lambda: _PartialMl())
+    override_settings(LLM_PROVIDER="none")
+    body = client.get("/api/v1/health").json()
+    assert body["status"] == "degraded"
+    assert body["components"]["ml"] == "partial"
 
 
 def test_health_llm_disabled_when_provider_none(override_settings) -> None:

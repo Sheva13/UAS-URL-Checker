@@ -6,6 +6,7 @@ dengan PostgreSQL nyata (test_db_integration.py). Fokus: ketahanan input aneh.
 
 from datetime import UTC, datetime, timedelta
 
+from app.analyzers.blocklist import blocklist_stats
 from app.analyzers.intel import analyze_intel
 
 
@@ -99,3 +100,20 @@ def test_active_checks_off_hanya_blocklist():
     assert all(i.category == "intel" for i in res.indicators)
     # tanpa blocklist -> kosong
     assert _codes(res) == set()
+
+
+def test_blocklist_stats_file(tmp_path):
+    path = tmp_path / "blocklist.txt"
+    path.write_text("# komentar\ncontoh-phishing.example\nbad.example\n", encoding="utf-8")
+
+    entries, updated_at = blocklist_stats(path)
+
+    assert entries == 2
+    assert updated_at is not None
+
+
+def test_blocklist_stats_file_tidak_ada(tmp_path):
+    entries, updated_at = blocklist_stats(tmp_path / "tidak-ada.txt")
+
+    assert entries == 0
+    assert updated_at is None
