@@ -4,22 +4,30 @@ Aturan (08_SECURITY_ETHICS.md §2):
 - hanya skema http/https; port ∈ {80,443}
 - resolve DNS sekali, lalu blokir IP loopback/privat/link-local/reserved/CGNAT/metadata
 - koneksi memakai IP hasil resolve (cegah DNS rebinding)
-- timeout total ≤ 4 detik; tanpa follow redirect
+- timeout total ≤ 4 detik; tanpa follow redirect otomatis
 
-Semua fungsi di sini TIDAK memakai library HTTP pihak ketiga. Hanya `socket`
-dan `ssl` standar. Fungsi jaringan mudah di-mock pada test lewat parameter
-`resolver`/`timeout`.
+`fetch_json` adalah pengecualian terkontrol: ia boleh mengikuti redirect, tetapi
+setiap hop divalidasi ulang lewat `validate_url` dan hanya HTTPS yang diterima.
+Semua fungsi di sini TIDAK memakai library HTTP pihak ketiga. Hanya `socket`,
+`ssl`, dan `http.client` standar. Fungsi jaringan mudah di-mock pada test lewat
+parameter `resolver`/`timeout`.
 """
 
+import http.client
 import ipaddress
+import json
 import socket
 import ssl
+import time
 from dataclasses import dataclass
-from urllib.parse import urlsplit
+from urllib.parse import urljoin, urlsplit
 
 ALLOWED_SCHEMES = {"http", "https"}
 ALLOWED_PORTS = {80, 443}
 DEFAULT_TIMEOUT = 4.0
+MAX_REDIRECTS = 3
+MAX_RESPONSE_BYTES = 512 * 1024
+_REDIRECT_STATUSES = {301, 302, 303, 307, 308}
 
 # Jaringan privat/khusus yang harus selalu ditolak (selain cek properti ipaddress).
 _EXTRA_BLOCKED_NETS = [
@@ -153,3 +161,108 @@ def fetch_tls_info(url: str, *, timeout: float = DEFAULT_TIMEOUT, resolver=None)
         return {"valid": False, "not_after": None, "error": f"TLS: {exc}"}
     except (TimeoutError, OSError) as exc:
         return {"valid": False, "not_after": None, "error": f"Koneksi: {exc}"}
+
+
+class _PinnedHTTPSConnection(http.client.HTTPSConnection):
+    """HTTPSConnection yang menyambung ke IP hasil validasi, bukan resolve ulang.
+
+    Ini menutup celah DNS rebinding: nama host sudah diperiksa, lalu koneksi
+    diarahkan ke IP yang sama persis. SNI dan verifikasi sertifikat tetap
+    memakai nama host asli.
+    """
+
+    def __init__(self, host: str, ip: str, port: int, *, timeout: float):
+        super().__init__(host, port, timeout=timeout, context=ssl.create_default_context())
+        self._pinned_ip = ip
+
+    def connect(self) -> None:
+        self.sock = socket.create_connection((self._pinned_ip, self.port), self.timeout)
+        self.sock = self._context.wrap_socket(self.sock, server_hostname=self.host)
+
+
+def _request_path(url: str) -> str:
+    parts = urlsplit(url)
+    path = parts.path or "/"
+    if parts.query:
+        path = f"{path}?{parts.query}"
+    return path
+
+
+def _https_get(
+    target: ResolvedTarget,
+    url: str,
+    *,
+    timeout: float,
+    max_bytes: int,
+) -> tuple[int, dict[str, str], bytes] | None:
+    """GET satu URL lewat koneksi HTTPS yang sudah di-pin ke IP target."""
+    conn = _PinnedHTTPSConnection(target.host, target.ips[0], target.port, timeout=timeout)
+    try:
+        conn.request(
+            "GET",
+            _request_path(url),
+            headers={
+                "Accept": "application/rdap+json, application/json",
+                "User-Agent": "PhishLens/1.0",
+            },
+        )
+        response = conn.getresponse()
+        body = response.read(max_bytes + 1)
+        headers = {key.lower(): value for key, value in response.getheaders()}
+        if len(body) > max_bytes:
+            return None
+        return response.status, headers, body
+    finally:
+        conn.close()
+
+
+def fetch_json(
+    url: str,
+    *,
+    timeout: float = DEFAULT_TIMEOUT,
+    resolver=None,
+    max_redirects: int = MAX_REDIRECTS,
+    max_bytes: int = MAX_RESPONSE_BYTES,
+) -> dict | None:
+    """GET JSON lewat HTTPS yang aman dari SSRF. ``None`` bila gagal.
+
+    Redirect diikuti maksimal ``max_redirects``. Setiap hop divalidasi ulang
+    (skema, port, IP publik) dan hanya HTTPS yang diizinkan, sehingga server
+    RDAP tidak bisa mengalihkan permintaan ke jaringan internal. Body dibatasi
+    ``max_bytes`` agar respons raksasa tidak menghabiskan memori.
+    """
+    if max_redirects < 0 or max_bytes <= 0:
+        return None
+    deadline = time.monotonic() + timeout
+    current = url
+    for _ in range(max_redirects + 1):
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            return None
+        try:
+            target = validate_url(current, resolver=resolver)
+        except UnsafeURLError:
+            return None
+        if target.scheme != "https":
+            return None
+        try:
+            response = _https_get(target, current, timeout=remaining, max_bytes=max_bytes)
+        except (OSError, http.client.HTTPException):
+            return None
+        if response is None:
+            return None
+        status, headers, body = response
+        if status in _REDIRECT_STATUSES:
+            location = headers.get("location")
+            if not location:
+                return None
+            current = urljoin(current, location)
+            continue
+        if status != 200:
+            return None
+        try:
+            payload = json.loads(body.decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError):
+            return None
+        return payload if isinstance(payload, dict) else None
+    return None

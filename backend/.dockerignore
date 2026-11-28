@@ -9,6 +9,9 @@ __pycache__/
 # Test tidak diperlukan di image produksi
 tests/
 
+# Dataset mentah/olahan besar tidak masuk image; artefak model tetap ikut
+ml/datasets/
+
 # Rahasia tidak boleh ikut ke image (env disuntik via compose env_file)
 .env
 .env.*

@@ -8,6 +8,11 @@ import numpy as np
 import pytest
 from sklearn.dummy import DummyClassifier
 
+from ml.generate_text_id import (
+    LEGIT_GROUPS,
+    PHISHING_GROUPS,
+    generate_records,
+)
 from ml.prepare_data import (
     EMAIL_SOURCES,
     SourceStats,
@@ -123,6 +128,66 @@ def test_load_indonesian_menolak_tipe_salah(tmp_path):
     assert records[0].text == "pesan valid"
     assert stats["id_synthetic"].invalid_text == 1
     assert stats["id_synthetic"].invalid_label == 1
+
+
+def test_load_indonesian_membaca_group(tmp_path):
+    path = tmp_path / "text_id.jsonl"
+    path.write_text(
+        json.dumps({"text": "Pesan uji", "label": 1, "group": "phish_uji"}) + "\n",
+        encoding="utf-8",
+    )
+    records = load_indonesian(path, {"id_synthetic": SourceStats()})
+    assert records[0].group == "phish_uji"
+
+
+def test_generate_text_id_seimbang_unik_dan_aman():
+    records = generate_records(720, seed=42)
+    assert len(records) == 720
+    assert sum(record["label"] == 1 for record in records) == 360
+    assert sum(record["label"] == 0 for record in records) == 360
+    assert len({record["text"] for record in records}) == 720
+    assert len({record["group"] for record in records}) == (
+        len(PHISHING_GROUPS) + len(LEGIT_GROUPS)
+    )
+    for record in records:
+        assert "{" not in record["text"] and "}" not in record["text"]
+        for token in record["text"].split():
+            if token.startswith(("http://", "https://")):
+                assert ".example" in token
+
+
+def test_generate_text_id_deterministik():
+    first = generate_records(200, seed=7)
+    second = generate_records(200, seed=7)
+    assert first == second
+    assert generate_records(200, seed=8) != first
+
+
+def test_split_text_tidak_membocorkan_group():
+    records = []
+    for index in range(40):
+        group = f"grup_{index:02d}"
+        for variant in range(10):
+            records.append(
+                TextRecord(
+                    f"teks {group} varian {variant}",
+                    index % 2,
+                    "id_synthetic",
+                    "id",
+                    group=group,
+                    sources=["id_synthetic"],
+                )
+            )
+
+    splits = split_text(records, seed=42)
+    locations: dict[str, set[str]] = {}
+    for name, items in splits.items():
+        for record in items:
+            locations.setdefault(record.group, set()).add(name)
+
+    assert sum(len(items) for items in splits.values()) == len(records)
+    assert all(len(names) == 1 for names in locations.values())
+    assert all(record.group for items in splits.values() for record in items)
 
 
 @pytest.mark.parametrize(("constant", "expected"), [(0, 0.0), (1, 1.0)])

@@ -99,6 +99,9 @@ class TextRecord:
     lang: str
     key: str = ""
     record_id: str = ""
+    # ID family/template. Bila diisi, semua varian dari group yang sama
+    # ditempatkan di split yang sama agar evaluasi tidak bocor.
+    group: str = ""
     sources: list[str] = field(default_factory=list)
     duplicate_count: int = 0
 
@@ -263,12 +266,14 @@ def load_indonesian(path: Path, stats: dict[str, SourceStats]) -> list[TextRecor
             if not text:
                 source_stats.empty += 1
                 continue
+            group = payload.get("group")
             records.append(
                 TextRecord(
                     text=text,
                     label=label,
                     source="id_synthetic",
                     lang="id",
+                    group=group.strip() if isinstance(group, str) else "",
                     sources=["id_synthetic"],
                 )
             )
@@ -312,7 +317,13 @@ def dedupe_text(
 def split_text(records: list[TextRecord], seed: int) -> dict[str, list[TextRecord]]:
     splits: dict[str, list[TextRecord]] = {name: [] for name in _SPLIT_NAMES}
     for record in records:
-        bucket = _split_bucket(f"text:{seed}:{record.source}:{record.label}:{record.record_id}")
+        if record.group:
+            # Semua varian dari template yang sama harus satu split; kalau tidak,
+            # metrik test hanya mengukur hafalan template.
+            key = f"text:{seed}:group:{record.group}"
+        else:
+            key = f"text:{seed}:{record.source}:{record.label}:{record.record_id}"
+        bucket = _split_bucket(key)
         splits[bucket].append(record)
     for name in _SPLIT_NAMES:
         splits[name].sort(key=lambda item: item.record_id)

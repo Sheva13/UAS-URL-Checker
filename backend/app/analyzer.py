@@ -123,7 +123,7 @@ def scan_url(
     settings: Settings,
     db=None,
     ml: MlRuntime | None = None,
-    whois_fn=None,
+    rdap_fn=None,
     tls_fn=None,
     use_llm: bool = True,
     resolver=None,
@@ -146,7 +146,7 @@ def scan_url(
         norm,
         db=db,
         enable_active_checks=settings.enable_active_checks,
-        whois_fn=whois_fn,
+        rdap_fn=rdap_fn,
         tls_fn=tls_fn,
     )
     indicators.extend(intel.indicators)
