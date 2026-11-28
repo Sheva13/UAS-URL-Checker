@@ -1,0 +1,236 @@
+{
+  "text": {
+    "artifact": {
+      "bytes": 2809399,
+      "file": "text_model.pkl",
+      "sha256": "a33ce6349269209c211b8f987b7d8d0179d5a36a7787c62d6f2aaf37f18ec58c"
+    },
+    "baseline": {
+      "metrics": {
+        "confusion": {
+          "fn": 131,
+          "fp": 71,
+          "tn": 2543,
+          "tp": 2712
+        },
+        "f1": 0.964095,
+        "n": 5457,
+        "pr_auc": 0.994768,
+        "precision": 0.974488,
+        "recall": 0.953922,
+        "roc_auc": 0.993665,
+        "threshold": 0.267005
+      },
+      "model": "MultinomialNB",
+      "threshold": 0.267005
+    },
+    "cv": {
+      "f1_mean": 0.988961,
+      "f1_std": 0.001663,
+      "folds": 5,
+      "pr_auc_mean": 0.999201,
+      "pr_auc_std": 0.000162,
+      "precision_mean": 0.99072,
+      "precision_std": 0.00141,
+      "recall_mean": 0.987212,
+      "recall_std": 0.002733,
+      "roc_auc_mean": 0.999071,
+      "roc_auc_std": 0.000212
+    },
+    "dataset": {
+      "label_note": "1 = phishing/spam (termasuk spam komersial), 0 = ham/aman.",
+      "n_test": 5457,
+      "n_train": 43262,
+      "n_val": 5379,
+      "source": "Kaggle phishing-email-dataset (CEAS_08, Nazario, Nigerian_Fraud, SpamAssasin; Enron/Ling tokenized tidak dipakai) + SMS Spam Collection + sintetis ID (opsional)",
+      "sources_train": {
+        "CEAS_08": 30751,
+        "Nazario": 1225,
+        "Nigerian_Fraud": 2607,
+        "SpamAssasin": 4595,
+        "sms": 4084
+      }
+    },
+    "errors_file": "errors_text.json",
+    "metrics": {
+      "confusion": {
+        "fn": 33,
+        "fp": 19,
+        "tn": 2595,
+        "tp": 2810
+      },
+      "f1": 0.990832,
+      "n": 5457,
+      "pr_auc": 0.999643,
+      "precision": 0.993284,
+      "recall": 0.988393,
+      "roc_auc": 0.999603,
+      "threshold": 0.523743
+    },
+    "per_source": {
+      "CEAS_08": {
+        "confusion": {
+          "fn": 7,
+          "fp": 10,
+          "tn": 1716,
+          "tp": 2117
+        },
+        "f1": 0.996001,
+        "n": 3850,
+        "pr_auc": 0.999906,
+        "precision": 0.995299,
+        "recall": 0.996704,
+        "roc_auc": 0.999883,
+        "threshold": 0.523743
+      },
+      "Nazario": {
+        "mean_probability": 0.906335,
+        "n": 144,
+        "n_neg": 0,
+        "n_pos": 144,
+        "note": "hanya satu kelas; metrik klasifikasi tidak dihitung"
+      },
+      "Nigerian_Fraud": {
+        "mean_probability": 0.982033,
+        "n": 336,
+        "n_neg": 0,
+        "n_pos": 336,
+        "note": "hanya satu kelas; metrik klasifikasi tidak dihitung"
+      },
+      "SpamAssasin": {
+        "confusion": {
+          "fn": 11,
+          "fp": 4,
+          "tn": 429,
+          "tp": 153
+        },
+        "f1": 0.953271,
+        "n": 597,
+        "pr_auc": 0.995756,
+        "precision": 0.974522,
+        "recall": 0.932927,
+        "roc_auc": 0.998409,
+        "threshold": 0.523743
+      },
+      "sms": {
+        "confusion": {
+          "fn": 9,
+          "fp": 5,
+          "tn": 450,
+          "tp": 66
+        },
+        "f1": 0.90411,
+        "n": 530,
+        "pr_auc": 0.963409,
+        "precision": 0.929577,
+        "recall": 0.88,
+        "roc_auc": 0.990388,
+        "threshold": 0.523743
+      }
+    },
+    "trained_on": "2026-11-28",
+    "version": "text-lr-2026-11-28"
+  },
+  "url": {
+    "artifact": {
+      "bytes": 3780092,
+      "file": "url_model.pkl",
+      "sha256": "ff90a56aecccc02f6ecc99243aae04939e1c07767ba6311264fa33a9569d97b0"
+    },
+    "baseline": {
+      "metrics": {
+        "confusion": {
+          "fn": 430,
+          "fp": 210,
+          "tn": 1603,
+          "tp": 1559
+        },
+        "f1": 0.829697,
+        "n": 3802,
+        "pr_auc": 0.932792,
+        "precision": 0.881289,
+        "recall": 0.783811,
+        "roc_auc": 0.906917,
+        "threshold": 0.404486
+      },
+      "model": "LogisticRegression",
+      "threshold": 0.404486
+    },
+    "cv": {
+      "f1_mean": 0.924853,
+      "f1_std": 0.001341,
+      "folds": 5,
+      "pr_auc_mean": 0.981265,
+      "pr_auc_std": 0.000745,
+      "precision_mean": 0.924614,
+      "precision_std": 0.005543,
+      "recall_mean": 0.925152,
+      "recall_std": 0.005346,
+      "roc_auc_mean": 0.97916,
+      "roc_auc_std": 0.000354
+    },
+    "dataset": {
+      "features": [
+        "len_url",
+        "len_host",
+        "len_path",
+        "len_query",
+        "n_dots",
+        "n_hyphens",
+        "n_underscores",
+        "n_digits",
+        "n_special",
+        "digit_ratio",
+        "n_at",
+        "n_percent",
+        "n_slash",
+        "is_ip_host",
+        "n_subdomains",
+        "has_punycode",
+        "tld_suspicious",
+        "host_entropy",
+        "has_port",
+        "is_https",
+        "has_userinfo",
+        "n_sensitive_keywords",
+        "brand_in_subdomain_or_path",
+        "min_levenshtein_to_brand",
+        "is_shortener",
+        "path_depth",
+        "n_params",
+        "is_official_brand_domain"
+      ],
+      "n_groups_train": 26930,
+      "n_test": 3802,
+      "n_train": 31935,
+      "n_val": 4263,
+      "source": "Phishing.Database ACTIVE + Tranco top-1m (external: OpenPhish)"
+    },
+    "errors_file": "errors_url.json",
+    "external": {
+      "mean_probability": 0.767384,
+      "n": 278,
+      "note": "Semua label 1; hanya recall yang bisa diukur.",
+      "recall_at_threshold": 0.884892,
+      "source": "OpenPhish",
+      "threshold": 0.472187
+    },
+    "metrics": {
+      "confusion": {
+        "fn": 139,
+        "fp": 161,
+        "tn": 1652,
+        "tp": 1850
+      },
+      "f1": 0.925,
+      "n": 3802,
+      "pr_auc": 0.979804,
+      "precision": 0.91994,
+      "recall": 0.930116,
+      "roc_auc": 0.976057,
+      "threshold": 0.472187
+    },
+    "trained_on": "2026-11-28",
+    "version": "url-rf-2026-11-28"
+  }
+}

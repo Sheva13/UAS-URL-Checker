@@ -25,6 +25,9 @@ backend/ml/datasets/*
 !backend/tests/fixtures/*.csv
 *.sqlite3
 # Artefak model (.pkl) boleh di-commit bila < 25 MB (lihat AGENTS.md §5).
+# File error memuat contoh teks/URL nyata; jangan di-commit.
+backend/ml/artifacts/errors_*.json
+backend/ml/artifacts/*.tmp
 
 # OS/IDE
 .DS_Store
