@@ -1,7 +1,8 @@
 """Test T3.4: runtime ML — checksum, fallback, dan prediksi.
 
-Model yang dipakai di sini adalah model kecil buatan test (bukan model produksi),
-sehingga test cepat dan tidak bergantung pada dataset/artefak hasil training.
+Sebagian besar test memakai model kecil buatan test (bukan model produksi),
+sehingga cepat dan tidak bergantung pada dataset. Satu test memuat artefak
+produksi asli untuk memastikan checksum dan prediksi end-to-end tetap valid.
 """
 
 import hashlib
@@ -172,3 +173,30 @@ def test_get_ml_runtime_memakai_direktori_artefak(tmp_path, monkeypatch):
         assert ml_runtime.get_ml_runtime() is runtime  # singleton
     finally:
         ml_runtime.reset_ml_runtime()
+
+
+def test_artefak_produksi_lolos_checksum_dan_bisa_prediksi():
+    artifacts = Path(__file__).resolve().parent.parent / "ml" / "artifacts"
+    runtime = MlRuntime.load(artifacts)
+
+    assert runtime.url_available is True
+    assert runtime.text_available is True
+    assert runtime.url_version != "unknown"
+    assert runtime.text_version != "unknown"
+
+    checksums: dict[str, str] = {}
+    for line in (artifacts / "checksums.txt").read_text(encoding="utf-8").splitlines():
+        if line.strip() and not line.startswith("#"):
+            checksum, name = line.split()
+            checksums[name] = checksum
+
+    for name in ("url_model.pkl", "text_model.pkl"):
+        path = artifacts / name
+        assert path.stat().st_size < 25 * 1024 * 1024
+        assert checksums[name] == _sha256(path)
+
+    phishing = runtime.predict_text("Klik tautan verifikasi akun Anda sekarang atau akun diblokir.")
+    normal = runtime.predict_text("Rapat tim dijadwalkan besok pukul 10.00 di ruang rapat.")
+    assert phishing is not None and phishing > 0.5
+    assert normal is not None and normal < 0.5
+    assert runtime.predict_url("https://bca-verifikasi.example/login") is not None

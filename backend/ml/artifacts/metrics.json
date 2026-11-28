@@ -1,97 +1,98 @@
 {
   "text": {
     "artifact": {
-      "bytes": 2809399,
+      "bytes": 2808858,
       "file": "text_model.pkl",
-      "sha256": "a33ce6349269209c211b8f987b7d8d0179d5a36a7787c62d6f2aaf37f18ec58c"
+      "sha256": "60375ffc0a28019baad0543f8fa3abfe3c33a55b93da7fe7c7f0c2a05c51001c"
     },
     "baseline": {
       "metrics": {
         "confusion": {
-          "fn": 131,
+          "fn": 130,
           "fp": 71,
-          "tn": 2543,
-          "tp": 2712
+          "tn": 2876,
+          "tp": 2796
         },
-        "f1": 0.964095,
-        "n": 5457,
-        "pr_auc": 0.994768,
-        "precision": 0.974488,
-        "recall": 0.953922,
-        "roc_auc": 0.993665,
-        "threshold": 0.267005
+        "f1": 0.965303,
+        "n": 5873,
+        "pr_auc": 0.99407,
+        "precision": 0.975235,
+        "recall": 0.955571,
+        "roc_auc": 0.993138,
+        "threshold": 0.249328
       },
       "model": "MultinomialNB",
-      "threshold": 0.267005
+      "threshold": 0.249328
     },
     "cv": {
-      "f1_mean": 0.988961,
-      "f1_std": 0.001663,
+      "f1_mean": 0.989703,
+      "f1_std": 0.001192,
       "folds": 5,
-      "pr_auc_mean": 0.999201,
-      "pr_auc_std": 0.000162,
-      "precision_mean": 0.99072,
-      "precision_std": 0.00141,
-      "recall_mean": 0.987212,
-      "recall_std": 0.002733,
-      "roc_auc_mean": 0.999071,
-      "roc_auc_std": 0.000212
+      "pr_auc_mean": 0.999327,
+      "pr_auc_std": 9e-05,
+      "precision_mean": 0.991162,
+      "precision_std": 0.001305,
+      "recall_mean": 0.98825,
+      "recall_std": 0.001426,
+      "roc_auc_mean": 0.999232,
+      "roc_auc_std": 8.8e-05
     },
     "dataset": {
       "label_note": "1 = phishing/spam (termasuk spam komersial), 0 = ham/aman.",
-      "n_test": 5457,
-      "n_train": 43262,
-      "n_val": 5379,
+      "n_test": 5873,
+      "n_train": 48097,
+      "n_val": 6128,
       "source": "Kaggle phishing-email-dataset (CEAS_08, Nazario, Nigerian_Fraud, SpamAssasin; Enron/Ling tokenized tidak dipakai) + SMS Spam Collection + sintetis ID (opsional)",
       "sources_train": {
         "CEAS_08": 30751,
         "Nazario": 1225,
         "Nigerian_Fraud": 2607,
         "SpamAssasin": 4595,
+        "id_synthetic": 4835,
         "sms": 4084
       }
     },
     "errors_file": "errors_text.json",
     "metrics": {
       "confusion": {
-        "fn": 33,
-        "fp": 19,
-        "tn": 2595,
-        "tp": 2810
+        "fn": 30,
+        "fp": 23,
+        "tn": 2924,
+        "tp": 2896
       },
-      "f1": 0.990832,
-      "n": 5457,
-      "pr_auc": 0.999643,
-      "precision": 0.993284,
-      "recall": 0.988393,
-      "roc_auc": 0.999603,
-      "threshold": 0.523743
+      "f1": 0.990932,
+      "n": 5873,
+      "pr_auc": 0.99956,
+      "precision": 0.992121,
+      "recall": 0.989747,
+      "roc_auc": 0.999547,
+      "threshold": 0.499857
     },
     "per_source": {
       "CEAS_08": {
         "confusion": {
-          "fn": 7,
-          "fp": 10,
-          "tn": 1716,
-          "tp": 2117
+          "fn": 6,
+          "fp": 13,
+          "tn": 1713,
+          "tp": 2118
         },
-        "f1": 0.996001,
+        "f1": 0.995535,
         "n": 3850,
-        "pr_auc": 0.999906,
-        "precision": 0.995299,
-        "recall": 0.996704,
-        "roc_auc": 0.999883,
-        "threshold": 0.523743
+        "pr_auc": 0.999907,
+        "precision": 0.9939,
+        "recall": 0.997175,
+        "roc_auc": 0.999884,
+        "threshold": 0.499857
       },
       "Nazario": {
-        "mean_probability": 0.906335,
+        "mean_probability": 0.908224,
         "n": 144,
         "n_neg": 0,
         "n_pos": 144,
         "note": "hanya satu kelas; metrik klasifikasi tidak dihitung"
       },
       "Nigerian_Fraud": {
-        "mean_probability": 0.982033,
+        "mean_probability": 0.981909,
         "n": 336,
         "n_neg": 0,
         "n_pos": 336,
@@ -99,18 +100,33 @@
       },
       "SpamAssasin": {
         "confusion": {
-          "fn": 11,
+          "fn": 10,
           "fp": 4,
           "tn": 429,
-          "tp": 153
+          "tp": 154
         },
-        "f1": 0.953271,
+        "f1": 0.956522,
         "n": 597,
-        "pr_auc": 0.995756,
-        "precision": 0.974522,
-        "recall": 0.932927,
-        "roc_auc": 0.998409,
-        "threshold": 0.523743
+        "pr_auc": 0.995568,
+        "precision": 0.974684,
+        "recall": 0.939024,
+        "roc_auc": 0.998338,
+        "threshold": 0.499857
+      },
+      "id_synthetic": {
+        "confusion": {
+          "fn": 0,
+          "fp": 1,
+          "tn": 332,
+          "tp": 83
+        },
+        "f1": 0.994012,
+        "n": 416,
+        "pr_auc": 1.0,
+        "precision": 0.988095,
+        "recall": 1.0,
+        "roc_auc": 1.0,
+        "threshold": 0.499857
       },
       "sms": {
         "confusion": {
@@ -121,11 +137,11 @@
         },
         "f1": 0.90411,
         "n": 530,
-        "pr_auc": 0.963409,
+        "pr_auc": 0.963656,
         "precision": 0.929577,
         "recall": 0.88,
-        "roc_auc": 0.990388,
-        "threshold": 0.523743
+        "roc_auc": 0.9903,
+        "threshold": 0.499857
       }
     },
     "trained_on": "2026-11-28",
