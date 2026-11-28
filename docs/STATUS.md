@@ -4,7 +4,7 @@
 > ubah status task yang berubah, dan perbarui baris "Terakhir diperbarui" (tanggal + commit).
 > Rencana lengkap + acceptance criteria tiap task ada di [`10_TASK_BACKLOG.md`](10_TASK_BACKLOG.md).
 
-**Terakhir diperbarui:** 2026-11-27 · commit terakhir `7fe09c1` · branch `main`
+**Terakhir diperbarui:** 2026-11-28 · commit terakhir `0ac52fc` · branch `main` (perubahan frontend belum di-commit)
 
 ## Legenda
 
@@ -38,8 +38,8 @@
 | 6 — LLM (Should) | T6.1–T6.6 | **ML/backend** | B | ⏭️ | Opsional, dipotong bila waktu mepet. |
 | 7 — Finishing | T7.1–T7.7 | Lintas | A/B/C | 🔄 Sebagian | T7.4 hardening backend sebagian ✅ (lihat `08_SECURITY_ETHICS.md §6`). |
 
-**Progres task Must: 22 dari 40** — Fase 0–2 & 4 (seluruh porsi backend/Sheva) selesai, ditambah T3.2 & T3.4 (infrastruktur ML) **+ T0.5 (Should)**.
-Sisa: T3.1/T3.3/T3.5/T3.6 (dataset & training, B), T3.7 halaman Metodologi (C), Fase 5 (Frontend/C), dan sebagian Fase 7 (finishing bersama).
+**Progres task Must: 27 dari 40** — Fase 0–2 & 4 (seluruh porsi backend/Sheva) selesai, ditambah T3.2 & T3.4 (infrastruktur ML), **T5.1–T5.5 (frontend)**, dan **T0.5 (Should)**.
+Sisa: T3.1/T3.3/T3.5/T3.6 (dataset & training, B), T5.6 bagian metrik model (C, ditunda sampai ML siap), dan sebagian Fase 7 (finishing bersama).
 
 ## Papan task detail
 
@@ -94,14 +94,14 @@ Sisa: T3.1/T3.3/T3.5/T3.6 (dataset & training, B), T3.7 halaman Metodologi (C), 
 ### Fase 5 — Frontend
 | ID | Task | Pri | Owner | Status |
 |---|---|---|---|---|
-| T5.1 | `lib/api.ts`, `lib/types.ts` sesuai API spec | Must | C | ⬜ |
-| T5.2 | Halaman Analyzer (tab URL/Email/Pesan) + loading/error | Must | C | ⬜ |
-| T5.3 | Komponen hasil: VerdictBadge, ScoreBar, IndicatorList | Must | C | ⬜ |
-| T5.4 | Halaman Detail `/scan/[id]` + EmailDetailsCard + ExtractedUrlList | Must | C | ⬜ |
-| T5.5 | Halaman Riwayat (filter, paginasi, hapus) | Must | C | ⬜ |
-| T5.6 | Halaman Metodologi | Must | C | ⬜ |
-| T5.7 | Ekspor JSON | Should | C | ⬜ |
-| T5.8 | Responsif + polish aksesibilitas | Should | C | ⬜ |
+| T5.1 | `lib/api.ts`, `lib/types.ts` sesuai API spec | Must | C | ✅ |
+| T5.2 | Halaman Analyzer (tab URL/Email/Pesan) + loading/error | Must | C | ✅ |
+| T5.3 | Komponen hasil: VerdictBadge, ScoreBar, IndicatorList | Must | C | ✅ (ScoreBreakdown rule+intel; komponen ML/LLM ditunda) |
+| T5.4 | Halaman Detail `/scan/[id]` + EmailDetailsCard + ExtractedUrlList | Must | C | ✅ |
+| T5.5 | Halaman Riwayat (filter, paginasi, hapus) | Must | C | ✅ |
+| T5.6 | Halaman Metodologi | Must | C | 🔄 (statis ✅; bagian metrik model ditunda sampai ML siap) |
+| T5.7 | Ekspor JSON | Should | C | ✅ |
+| T5.8 | Responsif + polish aksesibilitas | Should | C | ✅ |
 
 ### Fase 6 — LLM (Should) ⏭️
 | ID | Task | Pri | Owner | Status |
